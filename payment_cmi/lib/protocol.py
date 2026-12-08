@@ -174,6 +174,13 @@ def is_well_formed_oid(oid):
     return bool(re.fullmatch(r'[A-Za-z0-9_-]{1,%d}' % OID_MAX_LENGTH, oid or ''))
 
 
+def log_safe(value, max_length=64):
+    """A value received from outside, made safe for a log line: no line breaks or other control
+    characters (they could forge log entries), and cut to max_length."""
+    text = ''.join(char if char.isprintable() else '?' for char in str('' if value is None else value))
+    return text if len(text) <= max_length else text[:max_length] + '...'
+
+
 # ── XML API requests ─────────────────────────────────────────────────────
 
 _INVALID_XML_CHARS = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]')

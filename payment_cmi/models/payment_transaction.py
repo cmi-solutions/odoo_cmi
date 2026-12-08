@@ -23,6 +23,15 @@ from odoo.addons.payment_cmi.lib import state as cmi_state
 _logger = logging.getLogger(__name__)
 
 
+class CmiFormFields(list):
+    """ The (name, value) fields posted to CMI's page. Odoo logs every provider's rendering values
+    at INFO without filtering them: these hold the customer's e-mail, name, address and phone and
+    the token of the cancel link, so only the field names are written to the log. """
+
+    def __repr__(self):
+        return '<CMI form fields: %s>' % ', '.join(str(name) for name, _value in self)
+
+
 class CmiActionError(Exception):
     """ A CMI action was refused before or by CMI. Its message is meant for the merchant. """
 
@@ -203,7 +212,7 @@ class PaymentTransaction(models.Model):
         fields_ = {name: protocol.php_trim(str(value)) for name, value in fields_.items()}
         fields_['hash'] = protocol.request_hash(fields_, provider_sudo.cmi_merchant_key)
         _logger.info("CMI: payment %s sent to CMI as OrderId %s (%s MAD).", self.reference, self.cmi_oid, fields_['amount'])
-        return {'api_url': provider_sudo.cmi_url_gateway, 'cmi_fields': list(fields_.items())}
+        return {'api_url': provider_sudo.cmi_url_gateway, 'cmi_fields': CmiFormFields(fields_.items())}
 
     def _cmi_cancel_token(self):
         """ Signature of the customer's cancel link (shopurl) of this payment. """
@@ -262,7 +271,7 @@ class PaymentTransaction(models.Model):
         oid = notification_data.get('oid') or notification_data.get('ReturnOid')
         tx = self._cmi_find_by_oid(oid)
         if not tx:
-            raise ValidationError("CMI: " + _("No transaction found matching OrderId %s.", oid))
+            raise ValidationError("CMI: " + _("No transaction found matching OrderId %s.", protocol.log_safe(oid)))
         if not protocol.is_valid_callback(notification_data, tx.provider_id.sudo().cmi_merchant_key):
             _logger.warning("CMI message for OrderId %s refused: invalid signature.", oid)
             raise ValidationError("CMI: " + _("Invalid signature."))

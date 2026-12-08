@@ -315,7 +315,8 @@ class PaymentProvider(models.Model):
         url = provider.cmi_api_url.strip()
         _logger.info("CMI API request %s for OrderId %s -> %s", request_type, oid, url)
         try:
-            response = requests.post(url, data=xml.encode('utf-8'), timeout=const.API_TIMEOUT, headers={
+            # No redirects: one could send the request, with the API credentials, to another address.
+            response = requests.post(url, data=xml.encode('utf-8'), timeout=const.API_TIMEOUT, allow_redirects=False, headers={
                 'Content-Type': 'text/xml; charset=UTF-8',
                 'Accept': 'text/xml, application/xml, */*',
             })
