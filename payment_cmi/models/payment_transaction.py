@@ -67,6 +67,43 @@ class PaymentTransaction(models.Model):
         for tx in self:
             tx.cmi_panel = tx._cmi_panel_values() if tx.provider_code == 'cmi' else False
 
+    #=== REFERENCE ===#
+
+    @api.model
+    def _compute_reference(self, provider_code, prefix=None, separator='-', **kwargs):
+        """ Override of `payment`: like the WooCommerce module, an order paid with CMI is known by
+        its CMI OrderId everywhere (orders list, order, e-mails, customer portal). Its number gets
+        the provider's prefix before the reference of its first CMI payment is computed from it
+        (Odoo's payment routes compute it before creating the payment), so that the reference is
+        the OrderId. """
+        if provider_code == 'cmi':
+            self._cmi_prefix_order_numbers(kwargs)
+        return super()._compute_reference(provider_code, prefix=prefix, separator=separator, **kwargs)
+
+    @api.model
+    def _cmi_prefix_order_numbers(self, values):
+        """ Add the CMI prefix to the number of the orders of a new CMI payment. An order already
+        sent to CMI (by this version or 1.x) keeps its number, as CMI knows it. """
+        if values.get('operation') == 'refund' or not values.get('sale_order_ids'):
+            return
+        Provider = self.env['payment.provider'].sudo()
+        provider = Provider.browse(values.get('provider_id')).exists()
+        order_ids = self._fields['sale_order_ids'].convert_to_cache(values['sale_order_ids'], self)
+        for order in self.env['sale.order'].sudo().browse(order_ids).exists():
+            # Odoo's payment routes don't pass the provider here: the order's company has one CMI provider.
+            cmi = provider or Provider.search([
+                ('code', '=', 'cmi'), ('company_id', '=', order.company_id.id), ('state', '!=', 'disabled')],
+                order='state', limit=1)
+            prefix = guard.sanitize_oid_prefix(cmi.cmi_oid_prefix) if cmi.code == 'cmi' else ''
+            sent = order.transaction_ids.filtered(lambda tx: tx.provider_code == 'cmi' and tx.operation != 'refund')
+            if not prefix or sent or order.name.startswith(prefix):
+                continue
+            old_name = order.name
+            order.name = guard.apply_oid_prefix(prefix, old_name)
+            order.message_post(body=_(
+                "Number changed from %(old)s to %(new)s: the order is known by its CMI OrderId.",
+                old=old_name, new=order.name))
+
     #=== BUSINESS METHODS - PAYMENT FLOW ===#
 
     def _get_specific_secret_keys(self):
@@ -175,13 +212,28 @@ class PaymentTransaction(models.Model):
 
     def _cmi_new_oid(self):
         """ The CMI OrderId of a new payment: the provider's prefix + the Odoo reference, in the
-        characters CMI accepts (64 at most). """
+        characters CMI accepts (64 at most). The reference of an order's payment already starts
+        with the prefix (see _cmi_prefix_order_numbers): it is the OrderId as it is. """
         self.ensure_one()
         base = protocol.sanitize_oid(self.reference) or str(self.id)
-        oid = guard.apply_oid_prefix(self.provider_id.cmi_oid_prefix or '', base)
+        prefix = '' if self._cmi_reference_has_prefix(base) else (self.provider_id.cmi_oid_prefix or '')
+        oid = guard.apply_oid_prefix(prefix, base)
         if self.sudo().search_count([('cmi_oid', '=', oid), ('id', '!=', self.id)], limit=1):
-            oid = guard.apply_oid_prefix(self.provider_id.cmi_oid_prefix or '', '%s-%s' % (base[:50], self.id))
+            oid = guard.apply_oid_prefix(prefix, '%s-%s' % (base[:50], self.id))
         return oid
+
+    def _cmi_reference_has_prefix(self, base):
+        """ Whether the (cleaned) reference starts with the number of one of the payment's orders
+        that already is a CMI OrderId: prefixed with the provider's prefix, or the OrderId of an
+        earlier payment (when the prefix was changed since). """
+        orders = self.sudo().sale_order_ids
+        if not orders:
+            return False
+        prefix = guard.sanitize_oid_prefix(self.provider_id.cmi_oid_prefix)
+        earlier = set((orders.transaction_ids - self).mapped('cmi_oid'))
+        names = [protocol.sanitize_oid(name) for name in orders.mapped('name')
+                 if (prefix and name.startswith(prefix)) or name in earlier]
+        return any(name and base.startswith(name) for name in names)
 
     def _cmi_get_oid(self):
         """ The OrderId this payment was sent to CMI with (1.x sent the Odoo reference). """

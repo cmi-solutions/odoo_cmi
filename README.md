@@ -26,7 +26,7 @@ This branch is the **Odoo 17.0** module, tested on Odoo 17.0 Community with Post
 - **Invoicing follows the money:** a pre-authorized order shows **Nothing to Invoice** until its payment is captured.
 - **After a captured payment, your choice:** confirm the order (Odoo's usual behaviour), confirm and invoice (the invoice is created and paid by the CMI payment), or also validate the delivery (with the Inventory app).
 - **Payments in MAD:** orders in other currencies are converted to MAD with Odoo's exchange rates or your own manual rates, show both amounts on CMI's page, and are refunded using the rate applied at payment.
-- **One identifier everywhere:** the CMI OrderId is the Odoo payment reference with your shop's prefix (for example `OD7F3A-S00042`), shown on the order and the transaction, and searchable.
+- **One identifier everywhere:** like the WooCommerce module, an order paid with CMI is known by its CMI OrderId: your shop's prefix + the order number (for example `OD7F3A-S00042`), in the orders list, on the order, its invoice and delivery, the e-mails and the customer portal, as in the CMI back office. The order takes it when its first payment is sent to CMI, with a note in its history; it is still found by its former number. A new attempt on the same order is sent as `OD7F3A-S00042-1`.
 - **Results recorded even when CMI can't call the shop:** the customer's return from CMI's page (signed by CMI) records a declined payment or a pre-authorization, and the Complete Kit's automatic checks find lost payments.
 - **Captures verified with CMI** (automatic capture, Complete Kit): a few minutes after a payment is recorded as captured, the module checks that CMI really captured it, and alerts you if not. It never captures by itself.
 - **Safe with several websites:** if one CMI account is used by several websites, the module never acts on another website's payment.
@@ -70,7 +70,7 @@ The module depends on **Payment** and **Sales**.
 | **After a Captured Payment** | **Confirm the order** (Odoo's usual behaviour); **Confirm and invoice**: the invoice is created, posted and marked as paid by the CMI payment (**Paid**, or **In Payment** until the bank statement is reconciled, depending on your accounting settings), and e-mailed if an invoice e-mail template is set in the Sales settings; **Confirm, invoice and deliver** (offered with the Inventory app): the delivery is validated too. A delivery that needs a manual step (lot or serial numbers, for example), or a stocked product that is not available, is left to you with a note on the order: the module never validates a delivery into negative stock. In automatic capture with the Complete Kit, the delivery waits until CMI shows the payment captured (capture check). It applies when the payment is captured: at once in automatic capture, when you click **Confirm** in manual capture. If Sales' own **Automatic Invoice** setting is on, Odoo does the invoicing itself |
 | **Payment Page Language** | Auto (the customer's language), French, English or Arabic |
 | **Automatic Redirect** | On: CMI sends the customer back to your shop as soon as the payment is finished. Off: the customer stays on CMI's result page |
-| **Order Identifier Prefix** | Put before every OrderId sent to CMI. New installs get a random one, for example `OD7F3A-`. If you use one CMI account on several websites, give each a different prefix. Letters, digits, `-` and `_`, 20 characters at most |
+| **Order Identifier Prefix** | Put before the number of the orders paid with CMI: the result is their OrderId at CMI. New installs get a random one, for example `OD7F3A-`. Orders already sent to CMI keep their number. If you use one CMI account on several websites, give each a different prefix. Letters, digits, `-` and `_`, 20 characters at most |
 
 ### Currencies
 
@@ -125,7 +125,7 @@ With the Complete Kit, the scheduled action **CMI: check pending payments** (eve
 Updating keeps your credentials and your payments:
 
 - **Automatic confirmation mode** becomes Odoo's **Capture Amount Manually** (unchecked automatic confirmation = manual capture). Version 1.x ignored this setting and always captured: check it after the update.
-- An **Order Identifier Prefix** is generated. Payments started with 1.x keep their OrderId (the Odoo reference) and are still found.
+- An **Order Identifier Prefix** is generated. Orders and payments started with 1.x keep their number and OrderId (the Odoo reference) and are still found; only new orders get the prefix.
 - The provider's payment methods are set to cards (1.x listed unrelated methods).
 - The module now depends on **Sales**.
 - Choose the **CMI Kit**: the update starts with the Standard Kit. For the CMI actions, choose the Complete Kit and enter the API credentials provided by CMI.
