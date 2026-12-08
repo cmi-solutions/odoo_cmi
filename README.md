@@ -10,8 +10,8 @@ There is one module package per Odoo version, each on its own branch. Check your
 | --- | --- | --- | --- |
 | **17.0** | 2.0.0 | [Release `v2.0.0-odoo17`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo17): file `cmi_odoo_v2.0.0-odoo17.zip` | branch [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) |
 | **18.0** | 2.0.0 | [Release `v2.0.0-odoo18`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo18): file `cmi_odoo_v2.0.0-odoo18.zip` | branch [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) |
-| **19.0** | coming | | branch `version_19` |
-| **20.0** | coming | | branch `version_20` |
+| **19.0** | 2.0.0 | Release `v2.0.0-odoo19` (to be published): file `cmi_odoo_v2.0.0-odoo19.zip` | branch [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) |
+| **20.0** | 2.0.0 | Release `v2.0.0-odoo20` (to be published): file `cmi_odoo_v2.0.0-odoo20.zip` | branch [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) |
 
 All releases: **[Releases](https://github.com/cmi-solutions/odoo_cmi/releases)**. Module versions are released as `vX.Y.Z-odoo17`, `vX.Y.Z-odoo18`, and so on.
 
@@ -23,9 +23,9 @@ All releases: **[Releases](https://github.com/cmi-solutions/odoo_cmi/releases)**
 4. Restart Odoo, then in **Apps** click **Update Apps List**, search for **CMI** and click **Activate** (or **Upgrade** if version 1.x is installed).
 5. Configure it in **Invoicing > Configuration > Payment Providers > CMI** with the details provided by CMI.
 
-Updating from version 1.x? Read the changelog of your version first ([Odoo 17](https://github.com/cmi-solutions/odoo_cmi/blob/version_17/CHANGELOG.md), [Odoo 18](https://github.com/cmi-solutions/odoo_cmi/blob/version_18/CHANGELOG.md)): version 2.0.0 changes how some things work. Then test a payment, a confirmation and a refund on CMI's test platform.
+Updating from version 1.x? Read the changelog of your version first ([Odoo 17](https://github.com/cmi-solutions/odoo_cmi/blob/version_17/CHANGELOG.md), [Odoo 18](https://github.com/cmi-solutions/odoo_cmi/blob/version_18/CHANGELOG.md), [Odoo 19](https://github.com/cmi-solutions/odoo_cmi/blob/version_19/CHANGELOG.md), [Odoo 20](https://github.com/cmi-solutions/odoo_cmi/blob/version_20/CHANGELOG.md)): version 2.0.0 changes how some things work. Then test a payment, a confirmation and a refund on CMI's test platform.
 
-The configuration, the payment statuses and the payment management are described in the README of each version ([Odoo 17](https://github.com/cmi-solutions/odoo_cmi/blob/version_17/README.md), [Odoo 18](https://github.com/cmi-solutions/odoo_cmi/blob/version_18/README.md)).
+The configuration, the payment statuses and the payment management are described in the README of each version ([Odoo 17](https://github.com/cmi-solutions/odoo_cmi/blob/version_17/README.md), [Odoo 18](https://github.com/cmi-solutions/odoo_cmi/blob/version_18/README.md), [Odoo 19](https://github.com/cmi-solutions/odoo_cmi/blob/version_19/README.md), [Odoo 20](https://github.com/cmi-solutions/odoo_cmi/blob/version_20/README.md)).
 
 ## Features (2.0.0)
 
@@ -40,7 +40,7 @@ The configuration, the payment statuses and the payment management are described
 
 ## Older versions
 
-Version 1.x was distributed as zip kits and is no longer maintained. Version 2.0.0 replaces it and carries its settings over when it is updated.
+Version 1.x was distributed as zip kits (up to Odoo 18) and is no longer maintained. Version 2.0.0 replaces it and carries its settings over when it is updated.
 
 ## License
 
