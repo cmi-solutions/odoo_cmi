@@ -11,7 +11,7 @@ There is one package per Odoo version. Download the one matching your Odoo from 
 | Your Odoo | Branch | Release | File to download |
 | --- | --- | --- | --- |
 | 17.0 | [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) | `v2.0.0-odoo17` | `cmi_odoo_v2.0.0-odoo17.zip` |
-| 18.0 | `version_18` (coming) | | |
+| 18.0 | [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) | `v2.0.0-odoo18` | `cmi_odoo_v2.0.0-odoo18.zip` |
 | 19.0 | `version_19` (coming) | | |
 | 20.0 | `version_20` (coming) | | |
 
