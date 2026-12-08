@@ -84,6 +84,33 @@ class TestCmiHardening(CmiCommon):
 
     #=== API ===#
 
+    def test_customer_data_not_logged(self):
+        """ Odoo logs the rendering values of every payment: the customer's data and the cancel
+        link's token must not be in them. """
+        self.partner.write({'email': 'secret.customer@example.com', 'street': '7 Rue Secrete'})
+        tx = self._create_transaction('redirect')
+        with self.assertLogs('odoo.addons.payment.models.payment_transaction', 'INFO') as logs:
+            processing_values = tx._get_processing_values()
+        output = '\n'.join(logs.output)
+        self.assertIn('<CMI form fields: clientid,', output)
+        for secret in ('secret.customer@example.com', 'Rue Secrete', '+212', 'access_token=', tx._cmi_cancel_token()):
+            self.assertNotIn(secret, output)
+        # The page itself still posts every field to CMI.
+        self.assertIn('secret.customer@example.com', processing_values['redirect_form_html'])
+
+    def test_api_redirect_not_followed(self):
+        """ A redirect could send the request, with the API credentials, to another address. """
+        tx = self._create_sent_transaction()
+        answer = requests.Response()
+        answer.status_code, answer._content = 307, b''
+        answer.headers['Location'] = 'https://elsewhere.example/'
+        with patch.object(PaymentProvider, '_cmi_api_request', REAL_API_REQUEST), \
+                patch('odoo.addons.payment_cmi.models.payment_provider.requests.post', return_value=answer) as post, \
+                mute_logger('odoo.addons.payment_cmi.models.payment_provider'):
+            with self.assertRaises(cmi_api.CmiApiError):
+                self.cmi._cmi_api_request('ORDERSTATUS', tx.cmi_oid)
+        self.assertIs(post.call_args.kwargs['allow_redirects'], False)
+
     def test_api_timeout_fails_cleanly(self):
         tx = self._create_sent_transaction()
         self._preauthorize(tx)

@@ -47,6 +47,7 @@ A major update. Some things now work differently, so please read **Before you up
 
 ### Fixes
 
+- **No customer data in the server log:** Odoo logs the details of every payment form; the customer's e-mail, name, address and phone, and the token of their cancel link, are no longer written there. The CMI API never follows a redirect (it would resend the API credentials), and what CMI's addresses receive is logged safely.
 - **CMI's messages are verified:** version 1.x checked CMI's signature in methods Odoo 18 no longer calls, so a message posted to the callback address could mark an order paid without a payment. Every message is now checked (signature, then amount) before anything changes.
 - Orders in another currency were charged their amount as MAD (100 EUR charged 100 MAD): they are now converted.
 - A message from CMI is matched to its own payment only: 1.x could pick another payment whose reference starts the same way.

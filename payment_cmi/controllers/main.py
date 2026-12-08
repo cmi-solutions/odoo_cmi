@@ -9,6 +9,7 @@ from odoo.http import request
 from odoo.tools import consteq
 
 from odoo.addons.payment_cmi import const
+from odoo.addons.payment_cmi.lib.protocol import log_safe
 
 _logger = logging.getLogger(__name__)
 
@@ -22,14 +23,15 @@ class CmiController(http.Controller):
         """ CMI's server callback after each payment. The answer decides the capture:
         "ACTION=POSTAUTH" makes CMI capture the payment, "APPROVED" only acknowledges it. """
         started = time.monotonic()
-        oid = data.get('oid') or data.get('ReturnOid') or ''
-        _logger.info("CMI server callback received: OrderId %s, ProcReturnCode %s.", oid, data.get('ProcReturnCode'))
+        # Anyone can post here: what is logged is made safe first.
+        oid = log_safe(data.get('oid') or data.get('ReturnOid'))
+        _logger.info("CMI server callback received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
         try:
             tx_sudo = request.env['payment.transaction'].sudo()._get_tx_from_notification_data('cmi', data)
             answer = tx_sudo._cmi_process_message(data, is_server_callback=True)
         except ValidationError as error:
             request.env.cr.rollback()
-            _logger.warning("CMI server callback refused (OrderId %s): %s", oid, error)
+            _logger.warning("CMI server callback refused (OrderId %s): %s", oid, log_safe(error, 300))
             return self._cmi_text('INVALID HASH', 400)
         except Exception:  # noqa: BLE001 - CMI retries a failed callback; never answer APPROVED here
             request.env.cr.rollback()
@@ -50,13 +52,13 @@ class CmiController(http.Controller):
         reads their session again. The server callback normally updates the payment first.
         """
         if data:
-            oid = data.get('oid') or data.get('ReturnOid') or ''
-            _logger.info("CMI browser return received: OrderId %s, ProcReturnCode %s.", oid, data.get('ProcReturnCode'))
+            oid = log_safe(data.get('oid') or data.get('ReturnOid'))
+            _logger.info("CMI browser return received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
             try:
                 request.env['payment.transaction'].sudo()._handle_notification_data('cmi', data)
             except ValidationError as error:
                 request.env.cr.rollback()
-                _logger.warning("CMI browser return refused (OrderId %s): %s", oid, error)
+                _logger.warning("CMI browser return refused (OrderId %s): %s", oid, log_safe(error, 300))
             except Exception:  # noqa: BLE001 - the status page shows the saved state
                 request.env.cr.rollback()
                 _logger.exception("CMI browser return failed (OrderId %s).", oid)
@@ -73,7 +75,7 @@ class CmiController(http.Controller):
             tx_sudo._cmi_customer_cancel()
         except Exception:  # noqa: BLE001 - the customer still gets to the status page
             request.env.cr.rollback()
-            _logger.exception("CMI: customer cancellation of %s failed.", reference)
+            _logger.exception("CMI: customer cancellation of %s failed.", log_safe(reference))
         return request.redirect('/payment/status')
 
     @staticmethod
