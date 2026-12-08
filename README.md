@@ -12,8 +12,8 @@ There is one package per Odoo version. Download the one matching your Odoo from 
 | --- | --- | --- | --- |
 | 17.0 | [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) | `v2.0.0-odoo17` | `cmi_odoo_v2.0.0-odoo17.zip` |
 | 18.0 | [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) | `v2.0.0-odoo18` | `cmi_odoo_v2.0.0-odoo18.zip` |
-| 19.0 | `version_19` (coming) | | |
-| 20.0 | `version_20` (coming) | | |
+| 19.0 | [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) | `v2.0.0-odoo19` | `cmi_odoo_v2.0.0-odoo19.zip` |
+| 20.0 | [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) | `v2.0.0-odoo20` | `cmi_odoo_v2.0.0-odoo20.zip` |
 
 This branch is the **Odoo 17.0** module, tested on Odoo 17.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 17.0 Enterprise.
 
