@@ -176,7 +176,7 @@ def refunds_of(tx_id):
 
 
 def order_state(order_id):
-    return rpc.read('sale.order', [order_id], ['state', 'cmi_payment_state', 'cmi_panel', 'cmi_oid'])[0]
+    return rpc.read('sale.order', [order_id], ['name', 'state', 'cmi_payment_state', 'cmi_panel', 'cmi_oid'])[0]
 
 
 def action(order_id, name, **kwargs):
@@ -223,6 +223,7 @@ def s_manual_flow():
           'browser return redirects to /payment/status', (customer.return_status, customer.return_location))
     check(tx['state'] == 'authorized' and tx['cmi_payment_state'] == 'pre_confirmation_required', 'payment pre-authorized', tx)
     check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD18'), 'OrderId = prefix + reference', tx['cmi_oid'])
+    check(order_state(order_id)['name'] == tx['cmi_oid'], 'the order is known by its OrderId', order_state(order_id)['name'])
     check(abs(tx['cmi_amount_mad'] - 300.0) < 0.001 and customer.request_fields['amount'] == '300.00', 'MAD amount sent', tx['cmi_amount_mad'])
     check('amountCur' not in customer.request_fields, 'no amountCur for an order in MAD')
     check(customer.request_fields['BillToName'] == 'Mohamed Alami' and customer.request_fields['tel'] == '+212 6 12 34 56 78',
@@ -315,7 +316,8 @@ def s_decline_then_retry():
     check(order_state(order_id)['state'] == 'draft', 'order stays a quotation')
     customer2 = Customer(order_id, token)
     customer2.start()
-    check(customer2.oid != customer.oid, 'second attempt gets a new OrderId', (customer.oid, customer2.oid))
+    check(customer2.oid == customer.oid + '-1', 'second attempt gets a new OrderId', (customer.oid, customer2.oid))
+    check(order_state(order_id)['name'] == customer.oid, 'the order keeps its number', order_state(order_id)['name'])
     customer2.pay('approve')
     tx2 = tx_of(order_id)
     check(tx2['state'] == 'authorized', 'second attempt pre-authorized', tx2)

@@ -7,7 +7,7 @@ A major update. Some things now work differently, so please read **Before you up
 ### Before you update
 
 - The module now requires the **Sales** app (installed with it if needed).
-- Payments are sent to CMI with a prefix, for example `OD7F3A-S00042`. You can change it in the provider's settings.
+- Orders paid with CMI get a prefix in their number, which is their OrderId at CMI, for example `OD7F3A-S00042`. You can change it in the provider's settings.
 - Check **Capture Amount Manually** after the update: version 1.x always captured payments, whatever its "Automatic confirmation mode" said.
 - After updating, test a payment, a confirmation and a refund using CMI's test environment.
 
@@ -26,7 +26,7 @@ A major update. Some things now work differently, so please read **Before you up
 - **Customer cancellations traced:** CMI's back office doesn't show a Cancel on its payment page, so Odoo does: CMI Status **Cancelled by the customer**, a note with the OrderId, and the filter **CMI: cancelled by the customer**.
 - **Old pre-authorization warning:** before confirming a pre-authorization older than 5 days, you're advised to inform the customer, to reduce the risk of chargebacks.
 - **Automatic Redirect** and **Payment Page Language** settings.
-- **CMI OrderId** shown on the sales order and the transaction, searchable, with filters for payments to confirm, captured and refunded.
+- **Orders known by their CMI OrderId** (as in WooCommerce): an order paid with CMI takes the prefix in its number when its first payment is sent to CMI (`S00042` becomes `OD7F3A-S00042`), so the orders list, the order, its invoice, e-mails and the customer portal show the identifier of the CMI back office. It is also shown on the transaction, searchable, with filters for payments to confirm, captured and refunded.
 - **Every step in the chatter** of the transaction and its sales orders.
 - **English and French.**
 
@@ -34,7 +34,7 @@ A major update. Some things now work differently, so please read **Before you up
 
 | Change | What you may need to do |
 | --- | --- |
-| Payments are sent to CMI as prefix + Odoo reference | Choose a readable prefix if you prefer, such as your shop's initials. If you use one CMI account on several websites, give each a different prefix |
+| Orders paid with CMI are numbered with the prefix (their OrderId at CMI): `OD7F3A-S00042` instead of `S00042` | Choose a readable prefix if you prefer, such as your shop's initials. If you use one CMI account on several websites, give each a different prefix |
 | "Automatic confirmation mode" was replaced by Odoo's **Capture Amount Manually** (converted by the update) | Check it: unchecked automatic confirmation now means manual capture |
 | The **Complete Kit** requires the API credentials (API URL, username, password). Without the Complete Kit the module never calls the CMI API | Choose the Complete Kit and enter the API credentials provided by CMI to use the CMI actions |
 | In automatic capture, CMI captures the payment itself when it notifies your shop | Your shop must be reachable from the internet (`/payment/cmi/callback`) |

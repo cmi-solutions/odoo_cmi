@@ -55,10 +55,11 @@ class PaymentProvider(models.Model):
     cmi_oid_prefix = fields.Char(
         string="Order Identifier Prefix", size=20, copy=False,
         default=lambda self: guard.generate_oid_prefix(),
-        help="Each payment is sent to CMI as prefix + Odoo reference, for example OD7F3A-S00042. "
-             "The prefix keeps this shop's payments apart from any other website using the same CMI "
-             "account: give each website a different prefix. Letters, digits, \"-\" and \"_\", 20 "
-             "characters at most. Payments already sent to CMI keep their identifier.")
+        help="An order paid with CMI gets this prefix in its number, which is its OrderId in the CMI "
+             "back office, for example OD7F3A-S00042. The prefix keeps this shop's payments apart from "
+             "any other website using the same CMI account: give each website a different prefix. "
+             "Letters, digits, \"-\" and \"_\", 20 characters at most. Orders already sent to CMI "
+             "keep their number.")
     cmi_oid_example = fields.Char(string="Example", compute='_compute_cmi_oid_example')
     cmi_after_capture = fields.Selection(
         string="After a Captured Payment", selection='_get_cmi_after_capture_selection',
