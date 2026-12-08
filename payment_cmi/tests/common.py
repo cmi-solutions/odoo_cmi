@@ -108,11 +108,15 @@ class CmiCommon(PaymentCommon):
         cls.provider = cls.cmi
         cls.currency = cls.currency_mad
         cls.amount = 150.0
-        cls.payment_method_id = cls.env.ref('payment.payment_method_card').id
+        cls.payment_method_id = cls.env.ref('payment_cmi.payment_method_card').id
         cls.partner.write({'name': 'Mohamed Alami', 'email': 'client@example.com', 'phone': '+212 6 12 34 56 78'})
 
     def setUp(self):
         super().setUp()
+        # Odoo 20 refuses writes on payment transactions unless they can be rolled back: the
+        # module's entry points (CMI's routes, the actions, the scheduled checks) state it, and
+        # these tests call the module's methods directly, as those entry points do.
+        self.env = self.env(context=dict(self.env.context, payment_safe_write=True))
         self.fake = FakeCmi()
         self.startPatcher(patch(
             'odoo.addons.payment_cmi.models.payment_provider.PaymentProvider._cmi_api_request',

@@ -56,9 +56,11 @@ class TestCmi(CmiCommon):
         tx = self._create_transaction('redirect', currency_id=currency.id)
         with self.assertRaises(ValidationError):
             tx._get_specific_rendering_values(None)
-        providers = self.env['payment.provider'].sudo()._get_compatible_providers(
-            self.company.id, self.partner.id, 100.0, currency_id=currency.id)
+        report = {}
+        providers = self.env['payment.provider'].sudo()._find_available_providers(
+            self.company.id, self.partner.id, 100.0, currency_id=currency.id, report=report)
         self.assertNotIn(self.cmi, providers)
+        self.assertFalse(report['providers'][self.cmi]['available'], "The checkout report says why.")
 
     def test_name_without_latin_letters_refused(self):
         self.partner.name = 'محمد العلمي'

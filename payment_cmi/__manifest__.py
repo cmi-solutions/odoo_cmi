@@ -2,7 +2,7 @@
 
 {
     'name': "Payment Provider: CMI",
-    'version': '19.0.2.0.0',
+    'version': '20.0.2.0.0',
     'category': 'Accounting/Payment Providers',
     'sequence': 370,
     'summary': "Card payments in Morocco with CMI (Centre Monétique Interbancaire).",
@@ -11,7 +11,7 @@
     'website': 'https://www.cmi.co.ma',
     'depends': ['payment', 'sale'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
 
         'views/payment_cmi_templates.xml',
         'views/payment_provider_views.xml',
@@ -19,6 +19,7 @@
         'views/sale_order_views.xml',
 
         'data/payment_provider_data.xml',
+        'data/payment_method_data.xml',
         'data/payment_cmi_migration.xml',
         'data/ir_cron_data.xml',
     ],

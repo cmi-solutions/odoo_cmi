@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, signal, t, useProps } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { Dialog } from "@web/core/dialog/dialog";
 import { localization } from "@web/core/l10n/localization";
@@ -44,12 +44,16 @@ function parseAmount(value) {
 export class CmiRefundDialog extends Component {
     static template = "payment_cmi.CmiRefundDialog";
     static components = { Dialog };
-    static props = { close: Function, panel: Object, onConfirm: Function };
+    // Owl 3 (Odoo 20): props declared with useProps; t-model binds signals.
+    props = useProps({ close: t.function(), panel: t.object(), onConfirm: t.function() });
+    mode = signal("full");
+    amount = signal("");
+    reason = signal("");
 
     setup() {
         this.formatAmount = formatAmount;
         this.title = _t("CMI API Refund");
-        this.state = useState({ mode: "full", amount: "", reason: "", error: "", busy: false });
+        this.state = proxy({ error: "", busy: false });
     }
 
     get balance() {
@@ -57,7 +61,7 @@ export class CmiRefundDialog extends Component {
     }
 
     get amountMad() {
-        return this.state.mode === "full" ? this.balance.remaining : parseAmount(this.state.amount);
+        return this.mode() === "full" ? this.balance.remaining : parseAmount(this.amount());
     }
 
     get fullLabel() {
@@ -89,7 +93,7 @@ export class CmiRefundDialog extends Component {
         this.state.error = "";
         this.state.busy = true;
         try {
-            await this.props.onConfirm(this.state.mode === "full" ? null : amount, this.state.reason.trim());
+            await this.props.onConfirm(this.mode() === "full" ? null : amount, this.reason().trim());
         } finally {
             this.props.close();
         }
@@ -99,7 +103,7 @@ export class CmiRefundDialog extends Component {
 /** CMI Status of a payment: its CMI state, the MAD equivalent and what was refunded. */
 export class CmiStatusField extends Component {
     static template = "payment_cmi.CmiStatusField";
-    static props = { ...standardFieldProps };
+    props = useProps(standardFieldProps);
 
     setup() {
         this.formatAmount = formatAmount;
@@ -159,14 +163,14 @@ registry.category("fields").add("cmi_status", cmiStatusField);
 /** CMI Actions of a payment: Confirm, Void, Refund and Check CMI (Complete Kit). */
 export class CmiActionsField extends Component {
     static template = "payment_cmi.CmiActionsField";
-    static props = { ...standardFieldProps };
+    props = useProps(standardFieldProps);
 
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.dialog = useService("dialog");
         this.formatAmount = formatAmount;
-        this.state = useState({ busy: false });
+        this.state = proxy({ busy: false });
     }
 
     get panel() {

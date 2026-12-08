@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Since Odoo 20 each provider has its own payment methods. CMI takes cards: Card, with the
+     Visa, Mastercard and Maestro brands. Activated when the module is installed. -->
+<odoo noupdate="1">
+
+    <record id="payment_method_card" model="payment.method">
+        <field name="name">Card</field>
+        <field name="code">card</field>
+        <field name="sequence">10</field>
+        <field name="provider_id" ref="payment_cmi.payment_provider_cmi"/>
+        <field name="image" type="bytes" file="payment/static/img/card.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_manual_capture">full_only</field>
+        <field name="support_refund">partial</field>
+    </record>
+
+    <record id="payment_method_visa" model="payment.method">
+        <field name="name">VISA</field>
+        <field name="code">visa</field>
+        <field name="sequence">50</field>
+        <field name="primary_payment_method_id" ref="payment_cmi.payment_method_card"/>
+        <field name="provider_id" ref="payment_cmi.payment_provider_cmi"/>
+        <field name="image" type="bytes" file="payment/static/img/visa.png"/>
+    </record>
+
+    <record id="payment_method_mastercard" model="payment.method">
+        <field name="name">MasterCard</field>
+        <field name="code">mastercard</field>
+        <field name="sequence">60</field>
+        <field name="primary_payment_method_id" ref="payment_cmi.payment_method_card"/>
+        <field name="provider_id" ref="payment_cmi.payment_provider_cmi"/>
+        <field name="image" type="bytes" file="payment/static/img/mastercard.png"/>
+    </record>
+
+    <record id="payment_method_maestro" model="payment.method">
+        <field name="name">Maestro</field>
+        <field name="code">maestro</field>
+        <field name="sequence">70</field>
+        <field name="primary_payment_method_id" ref="payment_cmi.payment_method_card"/>
+        <field name="provider_id" ref="payment_cmi.payment_provider_cmi"/>
+        <field name="image" type="bytes" file="payment/static/img/maestro.png"/>
+    </record>
+
+</odoo>

@@ -1,12 +1,12 @@
 #!/bin/sh
 # Regenerate payment_cmi/i18n/payment_cmi.pot from the bench database (module updated first).
 # The provider record's own messages (Odoo's defaults) are left out: they belong to `payment`.
-# Since Odoo 19 the export is the `odoo i18n export` command, which reads the connection from a
+# Since Odoo 20 the export is the `odoo i18n export` command, which reads the connection from a
 # configuration file.
 set -e
 cd "$(dirname "$0")"
 export MSYS_NO_PATHCONV=1
-DB=odoo19
+DB=odoo20
 POT=../../payment_cmi/i18n/payment_cmi.pot
 docker compose run --rm -T --entrypoint sh odoo -c "\
   printf '[options]\ndb_host = db\ndb_user = odoo\ndb_password = odoo\naddons_path = /mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons\n' > /tmp/odoo.conf; \

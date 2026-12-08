@@ -71,14 +71,14 @@ class TestCmiHardening(CmiCommon):
     #=== Settings ===#
 
     def test_https_required_when_enabled(self):
-        self.cmi.write({'state': 'test', 'cmi_url_gateway': 'http://localhost:8149/fim/est3Dgate'})
+        self.cmi.write({'is_live': False, 'cmi_url_gateway': 'http://localhost:8149/fim/est3Dgate'})
         with self.assertRaises(ValidationError):
-            self.cmi.write({'state': 'enabled'})
+            self.cmi.write({'is_live': True})
         self.cmi.write({'cmi_url_gateway': 'https://payment.cmi.co.ma/fim/est3Dgate',
                         'cmi_api_url': 'http://payment.cmi.co.ma/fim/api'})
         with self.assertRaises(ValidationError):
-            self.cmi.write({'state': 'enabled'})
-        self.cmi.write({'cmi_api_url': 'https://payment.cmi.co.ma/fim/api', 'state': 'enabled'})
+            self.cmi.write({'is_live': True})
+        self.cmi.write({'cmi_api_url': 'https://payment.cmi.co.ma/fim/api', 'is_live': True})
         with self.assertRaises(ValidationError):
             self.cmi.cmi_url_gateway = 'http://payment.cmi.co.ma/fim/est3Dgate'
 
@@ -127,14 +127,17 @@ class TestCmiHardening(CmiCommon):
     #=== Access ===#
 
     def test_order_action_respects_the_order_record_rules(self):
-        salesman = new_test_user(self.env, 'cmi_salesman', groups='sales_team.group_sale_salesman,account.group_account_invoice')
+        # Since Odoo 20, Invoicing users read every order (Sales' own access rule): the
+        # restriction is tested with a salesman limited to their own orders.
+        salesman = new_test_user(self.env, 'cmi_salesman', groups='sales_team.group_sale_salesman')
         order = self.env['sale.order'].create({'partner_id': self.partner.id, 'user_id': self.env.ref('base.user_admin').id})
         tx = self._create_sent_transaction(sale_order_ids=[Command.set(order.ids)])
         self._preauthorize(tx)
         with self.assertRaises(AccessError), mute_logger('odoo.models'):
             order.with_user(salesman).cmi_action('check')
-        order.user_id = salesman
-        self.assertTrue(order.with_user(salesman).cmi_action('check')['ok'])
+        cashier = new_test_user(self.env, 'cmi_cashier', groups='sales_team.group_sale_salesman,account.group_account_invoice')
+        order.user_id = cashier
+        self.assertTrue(order.with_user(cashier).cmi_action('check')['ok'])
 
     def test_raw_message_for_administrators_only(self):
         self.assertEqual(self.env['payment.transaction']._fields['cmi_last_response'].groups, 'base.group_system')

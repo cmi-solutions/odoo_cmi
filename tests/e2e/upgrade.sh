@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 export MSYS_NO_PATHCONV=1
-DB=odoo19v1
+DB=odoo20v1
 docker compose exec -T db dropdb -U odoo --if-exists --force $DB
 docker compose run --rm -T odoo odoo -d $DB -i payment_cmi --stop-after-init --without-demo > upgrade-install.log 2>&1
 docker compose run --rm -T odoo odoo shell -d $DB --no-http < upgrade_prepare.py 2>&1 | grep -E "v1 methods|Error"

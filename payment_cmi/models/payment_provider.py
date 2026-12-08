@@ -7,6 +7,8 @@ import requests
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from odoo.addons.payment import utils as payment_utils
+from odoo.addons.payment.const import REPORT_REASONS_MAPPING
 from odoo.addons.payment_cmi import const
 from odoo.addons.payment_cmi.lib import api as cmi_api
 from odoo.addons.payment_cmi.lib import currency as cmi_currency
@@ -132,23 +134,6 @@ class PaymentProvider(models.Model):
 
     #=== CONSTRAINT METHODS ===#
 
-    @api.constrains('capture_manually')
-    def _check_manual_capture_supported_by_payment_methods(self):
-        """ Override of `payment`: Odoo 19 refuses manual capture while card brands (Visa,
-        Mastercard, Maestro) are enabled, although a brand follows its Card method, which supports
-        it. Odoo 20 leaves brands out of this check: so does CMI here. """
-        for provider in self:
-            if provider.code != 'cmi':
-                super(PaymentProvider, provider)._check_manual_capture_supported_by_payment_methods()
-                continue
-            incompatible = provider.capture_manually and provider.payment_method_ids.filtered(
-                lambda method: method.active and not method.primary_payment_method_id
-                and method.support_manual_capture == 'none')
-            if incompatible:
-                raise ValidationError(_(
-                    "The following payment methods must be disabled in order to enable manual"
-                    " capture: %s", ", ".join(incompatible.mapped('name'))))
-
     @api.constrains('cmi_merchant_key')
     def _check_cmi_store_key(self):
         for provider in self.sudo().filtered(lambda p: p.code == 'cmi'):
@@ -156,23 +141,23 @@ class PaymentProvider(models.Model):
                 raise ValidationError(_(
                     "CMI: the Store Key must not contain the word \"SKS\". Ask CMI for a new Store Key."))
 
-    @api.constrains('cmi_kit_type', 'cmi_api_url', 'cmi_api_username', 'cmi_api_password', 'state')
+    @api.constrains('cmi_kit_type', 'cmi_api_url', 'cmi_api_username', 'cmi_api_password', 'active')
     def _check_cmi_kit_credentials(self):
-        for provider in self.sudo().filtered(lambda p: p.code == 'cmi' and p.state != 'disabled'):
+        for provider in self.sudo().filtered(lambda p: p.code == 'cmi' and p.active):
             if provider.cmi_kit_type == 'complete' and not provider._cmi_has_api_credentials():
                 raise ValidationError(_(
                     "CMI: the Complete Kit requires the API credentials provided by CMI (API URL, "
                     "username and password). Enter them, or choose the Standard Kit."))
 
-    @api.constrains('cmi_url_gateway', 'cmi_api_url', 'state')
+    @api.constrains('cmi_url_gateway', 'cmi_api_url', 'is_live')
     def _check_cmi_https(self):
-        """ In production the payment page and the API carry the signed payment form and the API
-        credentials: HTTPS only. Test Mode also accepts http (local test benches). """
-        for provider in self.sudo().filtered(lambda p: p.code == 'cmi' and p.state == 'enabled'):
+        """ In production (Live) the payment page and the API carry the signed payment form and
+        the API credentials: HTTPS only. Test mode also accepts http (local test benches). """
+        for provider in self.sudo().filtered(lambda p: p.code == 'cmi' and p.is_live):
             for url, label in ((provider.cmi_url_gateway, _("Payment Page URL")), (provider.cmi_api_url, _("CMI API URL"))):
                 if url and not url.strip().lower().startswith('https://'):
                     raise ValidationError(_(
-                        "CMI: the %(field)s must start with https:// when the provider is enabled (%(url)s).",
+                        "CMI: the %(field)s must start with https:// when the provider is live (%(url)s).",
                         field=label, url=url))
 
     #=== CRUD METHODS ===#
@@ -215,12 +200,12 @@ class PaymentProvider(models.Model):
         if clean != (self.cmi_oid_prefix or ''):
             self.cmi_oid_prefix = clean
 
-    @api.onchange('state')
+    @api.onchange('is_live')
     def _onchange_cmi_state_urls(self):
         """ Suggest CMI's URLs for the chosen environment when they are still empty. """
         if self.code != 'cmi':
             return
-        test = self.state == 'test'
+        test = not self.is_live
         if not self.cmi_url_gateway:
             self.cmi_url_gateway = const.PAYMENT_PAGE_URL_TEST if test else const.PAYMENT_PAGE_URL_PROD
         if not self.cmi_api_url and self.cmi_kit_type == 'complete':
@@ -236,10 +221,10 @@ class PaymentProvider(models.Model):
         return const.DEFAULT_PAYMENT_METHOD_CODES
 
     @api.model
-    def _get_compatible_providers(self, *args, currency_id=None, **kwargs):
+    def _find_available_providers(self, *args, currency_id=None, report=None, **kwargs):
         """ Override of `payment` to hide CMI for a currency that can't be converted to MAD,
         rather than offering a payment that would be refused. """
-        providers = super()._get_compatible_providers(*args, currency_id=currency_id, **kwargs)
+        providers = super()._find_available_providers(*args, currency_id=currency_id, report=report, **kwargs)
         currency = self.env['res.currency'].browse(currency_id).exists()
         if not currency or currency.name == cmi_currency.MAD:
             return providers
@@ -252,6 +237,8 @@ class PaymentProvider(models.Model):
             _UNCONVERTIBLE_WARNED.add(key)
             log("CMI provider %s hidden: no exchange rate from %s to MAD (add MAD and its rate in "
                 "Accounting > Currencies, or a manual rate in the CMI settings).", provider.id, currency.name)
+        payment_utils.add_to_report(report, unconvertible, available=False,
+                                    reason=REPORT_REASONS_MAPPING['incompatible_currency'])
         return providers - unconvertible
 
     def _cmi_has_api_credentials(self):
@@ -269,7 +256,7 @@ class PaymentProvider(models.Model):
     @api.model
     def _cmi_any_api_enabled(self):
         """ Whether one CMI provider of the user's companies offers the API actions. """
-        providers = self.sudo().search([('code', '=', 'cmi'), ('state', '!=', 'disabled'), ('cmi_kit_type', '=', 'complete')])
+        providers = self.sudo().search([('code', '=', 'cmi'), ('cmi_kit_type', '=', 'complete')])  # active ones
         return any(p._cmi_has_api_configuration() for p in providers)
 
     def _cmi_lang(self, partner_lang):
@@ -367,17 +354,17 @@ class PaymentProvider(models.Model):
                           WHERE code = 'cmi'""")
             cr.execute("ALTER TABLE payment_provider DROP COLUMN cmi_tx_confirmation")
             self.invalidate_model(['capture_manually'])
-        card_methods = self.env['payment.method'].with_context(active_test=False).search(
-            [('code', 'in', const.DEFAULT_PAYMENT_METHOD_CODES)])
         for provider in self.with_context(active_test=False).search([('code', '=', 'cmi')]):
-            values = {}
             if not provider.cmi_oid_prefix:
-                values['cmi_oid_prefix'] = guard.generate_oid_prefix()
-            # 1.x listed unrelated methods (PIX, PSE, bank transfer...): CMI takes cards only.
-            if provider.payment_method_ids - card_methods or not provider.payment_method_ids:
-                values['payment_method_ids'] = [fields.Command.set(card_methods.ids)]
-            if values:
-                provider.write(values)
+                provider.cmi_oid_prefix = guard.generate_oid_prefix()
+            # Since Odoo 20 each provider has its own payment methods. 1.x listed unrelated methods
+            # (PIX, PSE, bank transfer...): CMI takes cards only (Card and its brands).
+            methods = provider.with_context(active_test=False).payment_method_ids
+            other = methods.filtered(lambda m: m.code not in const.DEFAULT_PAYMENT_METHOD_CODES)
+            other.filtered('active').active = False
+            cards = methods - other
+            if cards and not cards.filtered('active'):
+                provider._activate_default_pms()
         # Orders of payments pre-authorized before this version were "To Invoice": wait for the capture.
         if 'cmi_payment_state' in self.env['payment.transaction']._fields:
             orders = self.env['sale.order'].sudo().search([('transaction_ids', 'any', [

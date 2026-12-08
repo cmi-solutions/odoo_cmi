@@ -11,7 +11,7 @@ from werkzeug import urls
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import hmac as hmac_tool, str2bool
+from odoo.tools import hmac as hmac_tool
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment_cmi import const
@@ -101,8 +101,8 @@ class PaymentTransaction(models.Model):
         for order in self.env['sale.order'].sudo().browse(order_ids).exists():
             # Odoo's payment routes don't pass the provider here: the order's company has one CMI provider.
             cmi = provider or Provider.search([
-                ('code', '=', 'cmi'), ('company_id', '=', order.company_id.id), ('state', '!=', 'disabled')],
-                order='state', limit=1)
+                ('code', '=', 'cmi'), ('company_id', '=', order.company_id.id)],  # active ones, live first
+                order='is_live desc', limit=1)
             prefix = guard.sanitize_oid_prefix(cmi.cmi_oid_prefix) if cmi.code == 'cmi' else ''
             sent = order.transaction_ids.filtered(lambda tx: tx.provider_code == 'cmi' and tx.operation != 'refund')
             if not prefix or sent or order.name.startswith(prefix):
@@ -743,11 +743,7 @@ class PaymentTransaction(models.Model):
             if from_back_office else
             _("Refund through the CMI API (%(amount)s MAD). %(reason)s",
               amount=protocol.format_amount(split['mad']), reason=reason or ''))
-        try:
-            with self.env.cr.savepoint():
-                refund_tx._post_process()
-        except Exception:  # noqa: BLE001 - the cron retries; the refund itself is done
-            _logger.exception("CMI: post-processing of refund %s failed; Odoo's cron will retry it.", refund_tx.reference)
+        refund_tx._try_post_process()  # on failure, Odoo's post-processing cron retries it
         return refund_tx
 
     def _cmi_history_refunded_mad(self):
@@ -1009,7 +1005,7 @@ class PaymentTransaction(models.Model):
         - a capture to verify (automatic capture): CMI only captures when it receives the
           answer ACTION=POSTAUTH. A payment CMI only pre-authorized is captured through the API.
         """
-        txs = self.search([
+        txs = self.with_context(payment_safe_write=True).search([
             ('provider_code', '=', 'cmi'), ('operation', '!=', 'refund'),
             ('state', 'in', ('draft', 'pending', 'authorized', 'done')),
             ('cmi_next_check', '!=', False), ('cmi_next_check', '<=', fields.Datetime.now()),
@@ -1125,11 +1121,7 @@ class PaymentTransaction(models.Model):
         self.ensure_one()
         if self.is_post_processed:
             return
-        try:
-            with self.env.cr.savepoint():
-                self._post_process()
-        except Exception:  # noqa: BLE001 - Odoo's scheduled action retries it; the capture is done
-            _logger.exception("CMI: post-processing of %s failed; Odoo's scheduled action will retry it.", self.reference)
+        self._try_post_process()  # on failure, Odoo's post-processing cron retries it
 
     def _post_process(self):
         """ Override of `sale`: apply the provider's "After a Captured Payment" choice. Sales
@@ -1139,9 +1131,9 @@ class PaymentTransaction(models.Model):
             lambda tx: tx.provider_code == 'cmi' and tx.operation != 'refund' and tx.state == 'done'
             and tx.cmi_payment_state == cmi_state.CONFIRMED
             and tx.provider_id.cmi_after_capture in ('invoice', 'deliver'))
-        # With Sales' "Automatic Invoice", Odoo invoices (and e-mails) every paid order itself.
-        odoo_invoices = str2bool(self.env['ir.config_parameter'].sudo().get_param('sale.automatic_invoice'))
-        to_invoice = self.browse() if odoo_invoices else after_capture
+        # With Sales' "Automatic Invoice" (a company setting since Odoo 20), Odoo invoices (and
+        # e-mails) every paid order itself.
+        to_invoice = after_capture.filtered(lambda tx: not tx.company_id.sale_automatic_invoice)
         super(PaymentTransaction, self.with_context(cmi_invoice_tx_ids=to_invoice.ids))._post_process()
         if to_invoice and not self.env.context.get('skip_sale_auto_invoice_send'):
             to_invoice._send_invoice()
@@ -1192,7 +1184,8 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'cmi':
             return super()._capture(amount_to_capture=amount_to_capture)
         self.ensure_one()
-        self._ensure_provider_is_not_disabled()
+        self = self.with_context(payment_safe_write=True)  # noqa: PLW0642
+        self._ensure_provider_is_active()
         try:
             self._cmi_confirm()
         except CmiActionError as error:
@@ -1204,7 +1197,8 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'cmi':
             return super()._void(amount_to_void=amount_to_void)
         self.ensure_one()
-        self._ensure_provider_is_not_disabled()
+        self = self.with_context(payment_safe_write=True)  # noqa: PLW0642
+        self._ensure_provider_is_active()
         try:
             self._cmi_void()
         except CmiActionError as error:
@@ -1217,7 +1211,8 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'cmi':
             return super()._refund(amount_to_refund=amount_to_refund)
         self.ensure_one()
-        self._ensure_provider_is_not_disabled()
+        self = self.with_context(payment_safe_write=True)  # noqa: PLW0642
+        self._ensure_provider_is_active()
         try:
             _message, refund_tx = self._cmi_refund(amount_order=amount_to_refund or None)
         except CmiActionError as error:
@@ -1287,7 +1282,7 @@ class PaymentTransaction(models.Model):
         """
         self.ensure_one()
         payment_utils.check_rights_on_recordset(self)
-        tx = self.sudo()
+        tx = self.sudo().with_context(payment_safe_write=True)
         try:
             if action == 'confirm':
                 message = tx.with_context(payment_backend_action=True)._cmi_confirm()

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Project-Id-Version: Odoo Server 20.0-20261123\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:21+0000\n"
-"PO-Revision-Date: 2026-12-08 14:21+0000\n"
+"POT-Creation-Date: 2026-12-08 15:12+0000\n"
+"PO-Revision-Date: 2026-12-08 15:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -446,7 +446,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/payment_cmi/models/payment_provider.py:0
 msgid ""
-"CMI: the %(field)s must start with https:// when the provider is enabled "
+"CMI: the %(field)s must start with https:// when the provider is live "
 "(%(url)s)."
 msgstr ""
 
@@ -511,6 +511,7 @@ msgstr ""
 
 #. module: payment_cmi
 #: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_masked_pan
+#: model:payment.method,name:payment_cmi.payment_method_card
 msgid "Card"
 msgstr ""
 
@@ -519,6 +520,11 @@ msgstr ""
 #: code:addons/payment_cmi/models/payment_transaction.py:0
 msgid ""
 "Card payment in %s is temporarily unavailable. Please contact the store."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.module.module,summary:base.module_payment_cmi
+msgid "Card payments in Morocco with CMI (Centre Monétique Interbancaire)."
 msgstr ""
 
 #. module: payment_cmi
@@ -912,8 +918,18 @@ msgid "MAD rate"
 msgstr ""
 
 #. module: payment_cmi
+#: model:payment.method,name:payment_cmi.payment_method_maestro
+msgid "Maestro"
+msgstr ""
+
+#. module: payment_cmi
 #: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_rate_ids
 msgid "Manual Exchange Rates"
+msgstr ""
+
+#. module: payment_cmi
+#: model:payment.method,name:payment_cmi.payment_method_mastercard
+msgid "MasterCard"
 msgstr ""
 
 #. module: payment_cmi
@@ -1065,6 +1081,11 @@ msgstr ""
 #. module: payment_cmi
 #: model:ir.model,name:payment_cmi.model_payment_provider
 msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.module.module,shortdesc:base.module_payment_cmi
+msgid "Payment Provider: CMI"
 msgstr ""
 
 #. module: payment_cmi
@@ -1371,14 +1392,6 @@ msgid ""
 msgstr ""
 
 #. module: payment_cmi
-#. odoo-python
-#: code:addons/payment_cmi/models/payment_provider.py:0
-msgid ""
-"The following payment methods must be disabled in order to enable manual "
-"capture: %s"
-msgstr ""
-
-#. module: payment_cmi
 #: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_oid
 msgid "The identifier of this payment in the CMI back office."
 msgstr ""
@@ -1549,6 +1562,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/payment_cmi/models/payment_transaction.py:0
 msgid "Unknown CMI action."
+msgstr ""
+
+#. module: payment_cmi
+#: model:payment.method,name:payment_cmi.payment_method_visa
+msgid "VISA"
 msgstr ""
 
 #. module: payment_cmi

@@ -2,7 +2,6 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
 
 from odoo.addons.payment_cmi.lib import state as cmi_state
 
@@ -88,8 +87,7 @@ class SaleOrder(models.Model):
                 for move in picking.move_ids.filtered(lambda m: m.state not in ('done', 'cancel')):
                     if move.product_id.is_storable:
                         # Stocked product: only what is reserved, never negative stock.
-                        if float_compare(move.quantity, move.product_uom_qty,
-                                         precision_rounding=move.product_uom.rounding) < 0:
+                        if move.uom_id.compare(move.quantity, move.product_uom_qty) < 0:
                             raise UserError(_("%(picking)s: not enough stock of %(product)s.",
                                               picking=picking.name, product=move.product_id.display_name))
                     else:

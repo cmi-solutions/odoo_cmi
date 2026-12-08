@@ -7,22 +7,22 @@
         <field name="inherit_id" ref="payment.payment_provider_form"/>
         <field name="arch" type="xml">
             <group name="provider_credentials" position="inside">
-                <group invisible="code != 'cmi'" name="cmi_credentials" colspan="2">
+                <group invisible="code != 'cmi'" name="cmi_credentials" colspan="2" col="1">
                     <group string="Payment page">
-                        <field name="cmi_merchant_id" required="code == 'cmi' and state != 'disabled'"/>
-                        <field name="cmi_merchant_key" required="code == 'cmi' and state != 'disabled'" password="True"/>
-                        <field name="cmi_url_gateway" required="code == 'cmi' and state != 'disabled'"
+                        <field name="cmi_merchant_id" required="code == 'cmi' and active"/>
+                        <field name="cmi_merchant_key" required="code == 'cmi' and active" password="True"/>
+                        <field name="cmi_url_gateway" required="code == 'cmi' and active"
                                placeholder="https://testpayment.cmi.co.ma/fim/est3Dgate"/>
                     </group>
                     <group string="API management">
                         <field name="cmi_kit_type" widget="radio"/>
                         <field name="cmi_api_url" invisible="cmi_kit_type != 'complete'"
-                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and active"
                                placeholder="https://testpayment.cmi.co.ma/fim/api"/>
                         <field name="cmi_api_username" invisible="cmi_kit_type != 'complete'"
-                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"/>
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and active"/>
                         <field name="cmi_api_password" invisible="cmi_kit_type != 'complete'" password="True"
-                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"/>
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and active"/>
                     </group>
                 </group>
             </group>
@@ -36,7 +36,7 @@
                 <field name="cmi_after_capture" widget="radio" invisible="code != 'cmi'"
                        required="code == 'cmi'"/>
             </field>
-            <group name="payment_followup" position="before">
+            <group name="provider_config_others" position="after">
                 <group string="CMI" name="cmi_config" invisible="code != 'cmi'">
                     <field name="cmi_lang"/>
                     <field name="cmi_auto_redirect"/>

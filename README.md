@@ -15,12 +15,12 @@ There is one package per Odoo version. Download the one matching your Odoo from 
 | 19.0 | [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) | `v2.0.0-odoo19` | `cmi_odoo_v2.0.0-odoo19.zip` |
 | 20.0 | [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) | `v2.0.0-odoo20` | `cmi_odoo_v2.0.0-odoo20.zip` |
 
-This branch is the **Odoo 19.0** module, tested on Odoo 19.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 19.0 Enterprise.
+This branch is the **Odoo 20.0** module, tested on Odoo 20.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 20.0 Enterprise.
 
 ## Features
 
 - **Secure hosted payment:** customers enter their card details on CMI's 3-D Secure page, never on your shop. Works with the website shop, the customer portal and payment links.
-- **Test and production platforms:** Odoo's **Test Mode** / **Enabled** state, each with CMI's matching addresses.
+- **Test and production platforms:** Odoo's **Live** switch (off: test mode), each with CMI's matching addresses.
 - **Automatic or manual capture:** capture the payment immediately, or pre-authorize it and confirm it later (Odoo's **Capture Amount Manually**).
 - **CMI status and actions on the sales orders:** a **CMI Status** column shows each order's CMI payment (Authorized (to confirm), Captured, Partially refunded, Refunded, Voided…), with the MAD amount of an order in another currency and what was refunded. With the Complete Kit, a **CMI Actions** column shows the buttons **Check CMI** (always), **Confirm** and **Void** for a pre-authorized payment, and **Refund** for a captured one (a window to enter the amount: all of it or a part). The same status and buttons are in the order's **CMI Payment** section (**Other Info** tab) and on the payment transaction. Odoo's own **Capture**, **Void** and **Refund** buttons do the same, with the same checks.
 - **Invoicing follows the money:** a pre-authorized order shows **Nothing to Invoice** until its payment is captured.
@@ -39,7 +39,7 @@ This branch is the **Odoo 19.0** module, tested on Odoo 19.0 Community with Post
 
 ## Installation
 
-1. Download `cmi_odoo_v2.0.0-odoo19.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
+1. Download `cmi_odoo_v2.0.0-odoo20.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
 2. Unzip it in one of your Odoo's addons folders (`--addons-path`). You get a `payment_cmi` folder.
 3. Restart Odoo, then in **Apps** click **Update Apps List**, search for **CMI** and click **Activate** (or **Upgrade** if version 1.x is installed).
 
@@ -57,7 +57,7 @@ The module depends on **Payment** and **Sales**.
 | --- | --- |
 | **Client ID** | Your merchant Client ID, provided by CMI |
 | **Store Key** | The secret key set in your CMI Merchant Center. It must not contain the word "SKS" |
-| **Payment Page URL** | Test: `https://testpayment.cmi.co.ma/fim/est3Dgate`. Production: `https://payment.cmi.co.ma/fim/est3Dgate`. Suggested when the field is empty and you change the provider's state. When the provider is **Enabled**, this URL and the CMI API URL must start with `https://` (Test Mode also accepts `http://`, for local test benches) |
+| **Payment Page URL** | Test: `https://testpayment.cmi.co.ma/fim/est3Dgate`. Production: `https://payment.cmi.co.ma/fim/est3Dgate`. Suggested when the field is empty and you switch **Live** on or off. When the provider is **Live**, this URL and the CMI API URL must start with `https://` (test mode also accepts `http://`, for local test benches) |
 | **CMI Kit** | **Standard Kit:** CMI's payment page only; you confirm, void and refund in the CMI back office. **Complete Kit:** adds the CMI actions and automatic checks, and requires the API credentials below |
 | **CMI API URL, API Username, API Password** | Complete Kit only, provided by CMI. Test: `https://testpayment.cmi.co.ma/fim/api`. Production: `https://payment.cmi.co.ma/fim/api` |
 
@@ -108,7 +108,7 @@ The filters of the sales orders (**CMI: to confirm**, which includes **Not captu
 
 ## Test mode
 
-Set the provider to **Test Mode**, with CMI's test Payment Page URL and test credentials (and test API credentials for the Complete Kit). CMI provides test cards. Before going live: test a payment, a confirmation and a refund, then set the provider to **Enabled** with your production URL and credentials.
+Leave **Live** off (test mode), with CMI's test Payment Page URL and test credentials (and test API credentials for the Complete Kit). CMI provides test cards. Before going live: test a payment, a confirmation and a refund, then switch **Live** on with your production URL and credentials. Since Odoo 20 a provider you no longer use is archived (there is no "Disabled" state any more).
 
 ## Callback address
 
@@ -122,7 +122,7 @@ With the Complete Kit, the scheduled action **CMI: check pending payments** (eve
 
 ## Update from version 1.x
 
-Version 1.x was not published for Odoo 19: this applies to a database upgraded from Odoo 18 (with 1.x) by Odoo's upgrade service. Put this version in the addons folder in place of 1.x, then update the module. Updating keeps your credentials and your payments:
+Version 1.x was not published for Odoo 20: this applies to a database upgraded from Odoo 18 (with 1.x) by Odoo's upgrade service. Put this version in the addons folder in place of 1.x, then update the module. Updating keeps your credentials and your payments:
 
 - **Automatic confirmation mode** becomes Odoo's **Capture Amount Manually** (unchecked automatic confirmation = manual capture). Version 1.x ignored this setting and always captured: check it after the update.
 - An **Order Identifier Prefix** is generated. Orders and payments started with 1.x keep their number and OrderId (the Odoo reference) and are still found; only new orders get the prefix.
@@ -161,6 +161,6 @@ Contact CMI's e-commerce support for your credentials and test cards. Report a p
 
 - `payment_cmi/lib/`: the CMI protocol (signature, XML API, status rules), without Odoo. `python tests/unit/test_lib.py` runs its tests, including signatures computed by CMI's PHP code (`tests/unit/fixtures/php_parity.json`).
 - `payment_cmi/tests/`: Odoo tests with a fake CMI API (`odoo -d <db> -i payment_cmi --test-tags /payment_cmi --stop-after-init`). Run them on a **new, empty database**: Odoo's accounting test base, used by `test_cmi_after_capture.py`, fails on a database that already has journal entries.
-- `tests/e2e/`: a test bench with Odoo 19 and a mock of CMI, see its [README](tests/e2e/README.md).
+- `tests/e2e/`: a test bench with Odoo 20 and a mock of CMI, see its [README](tests/e2e/README.md).
 - `payment_cmi/NOTICE`: the license of the code taken from the cmi-python SDK (MIT).
 - Translations: `tests/e2e/export_pot.sh` regenerates `payment_cmi/i18n/payment_cmi.pot`; update `fr.po` from it.

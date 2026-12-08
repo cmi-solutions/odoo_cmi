@@ -75,7 +75,7 @@ class TestCmiAfterCapture(CmiCommon, AccountPaymentCommon):
 
     def test_sales_automatic_invoice_left_to_odoo(self):
         """ With Sales' own "Automatic Invoice", Odoo invoices: one invoice, not two. """
-        self.env['ir.config_parameter'].sudo().set_param('sale.automatic_invoice', 'True')
+        self.env.company.sudo().sale_automatic_invoice = True
         order, tx = self._paid_order('invoice')
         self.assertPaidInvoice(order, tx)
 

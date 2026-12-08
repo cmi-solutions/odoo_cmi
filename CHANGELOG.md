@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (Odoo 19)
+## 2.0.0 (Odoo 20)
 
 A major update. Some things now work differently, so please read **Before you update** and **Changes to how the module works** before installing it.
 
@@ -57,7 +57,7 @@ A major update. Some things now work differently, so please read **Before you up
 - A payment approved after the customer cancelled it on CMI's page (the customer went back to the page and paid) is no longer captured: it stays pre-authorized, and the order gets a note and a to-do to void it or capture it in the CMI back office.
 - A refund is no longer sent when CMI's refund history can't be read: a refund CMI made but Odoo didn't record could otherwise be sent twice. Try again a moment later.
 - An approval is applied only when CMI reports `Response` Approved (with ProcReturnCode 00), a readable amount equal to the amount sent, and the currency MAD (504). Anything else leaves the payment as it is, with a note.
-- When the provider is **Enabled**, the Payment Page URL and the CMI API URL must use HTTPS.
+- When the provider is **Live**, the Payment Page URL and the CMI API URL must use HTTPS.
 - **Confirm, invoice and deliver** never validates a delivery into negative stock: a stocked product that isn't available leaves the delivery to you, with a note on the order.
 - The CMI actions of a sales order follow the order's access rules (a salesperson restricted to their own orders can't act on another's).
 - CMI's raw API answers (which can hold the masked card number) are logged at DEBUG level only, and the raw last message from CMI on the payment is readable by administrators only.

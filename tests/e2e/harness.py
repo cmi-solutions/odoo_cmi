@@ -19,8 +19,8 @@ import requests
 
 ODOO = 'http://odoo:8069'
 MOCK = 'http://cmi-mock:8000'
-DB = 'odoo19'
-INTERNAL = {'localhost:8134': 'odoo:8069', 'localhost:8135': 'cmi-mock:8000'}
+DB = 'odoo20'
+INTERNAL = {'localhost:8136': 'odoo:8069', 'localhost:8137': 'cmi-mock:8000'}
 
 
 def internal(url):
@@ -101,7 +101,7 @@ def provider(**values):
 
 
 def new_order(qty=1, pricelist=None, partner=PARTNER, product=PRODUCT):
-    values = {'partner_id': partner, 'require_payment': True,
+    values = {'partner_id': partner, 'prepayment_percent': 1.0,  # Odoo 20: online payment of 100%
               'order_line': [(0, 0, {'product_id': product, 'product_uom_qty': qty})]}
     if pricelist:
         values['pricelist_id'] = pricelist
@@ -156,9 +156,10 @@ class Customer:
         return self.status_page()
 
     def status_page(self):
-        """ The payment status page, which finalizes the payment (Odoo's post-processing). """
-        self.session.get(ODOO + '/payment/status', timeout=60)
-        return self.session.post(ODOO + '/payment/status/poll', json={'jsonrpc': '2.0', 'method': 'call', 'params': {}}, timeout=60).json()
+        """ The payment status page: since Odoo 20 its script calls /payment/process, which for a
+        CMI payment runs Odoo's post-processing and notifies the page (no 10-second wait). """
+        self.status_html = self.session.get(ODOO + '/payment/status', timeout=60).text
+        return self.session.post(ODOO + '/payment/process', json={'jsonrpc': '2.0', 'method': 'call', 'params': {}}, timeout=60).json()
 
 
 TX_FIELDS = ['state', 'cmi_payment_state', 'cmi_oid', 'cmi_amount_mad', 'cmi_mad_rate', 'cmi_refunded_mad', 'amount',
@@ -195,8 +196,16 @@ def notes(order_id, since_id=0):
 def run_checks(tx_id):
     """ Make the payment's next automatic check due and run the scheduled action, as Odoo's scheduler would. """
     cron = rpc('ir.model.data', 'check_object_reference', 'payment_cmi', 'cron_check_pending_payments')[1]
-    rpc('payment.transaction', 'write', [tx_id], {'cmi_next_check': '2020-01-01 00:00:00'})
+    rpc('payment.transaction', 'write', [tx_id], {'cmi_next_check': '2020-01-01 00:00:00'}, context={'payment_safe_write': True})
     rpc('ir.cron', 'method_direct_trigger', [cron])
+
+
+def sql(query, params=()):
+    """ Read the bench database directly (what no RPC user may read, such as the bus). """
+    import psycopg2
+    with psycopg2.connect(host='db', user='odoo', password='odoo', dbname=DB) as conn, conn.cursor() as cr:
+        cr.execute(query, params)
+        return cr.fetchall()
 
 
 def activities(order_id):
@@ -222,7 +231,7 @@ def s_manual_flow():
     check(customer.return_status in (302, 303) and customer.return_location.endswith('/payment/status'),
           'browser return redirects to /payment/status', (customer.return_status, customer.return_location))
     check(tx['state'] == 'authorized' and tx['cmi_payment_state'] == 'pre_confirmation_required', 'payment pre-authorized', tx)
-    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD19'), 'OrderId = prefix + reference', tx['cmi_oid'])
+    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD20'), 'OrderId = prefix + reference', tx['cmi_oid'])
     check(order_state(order_id)['name'] == tx['cmi_oid'], 'the order is known by its OrderId', order_state(order_id)['name'])
     check(abs(tx['cmi_amount_mad'] - 300.0) < 0.001 and customer.request_fields['amount'] == '300.00', 'MAD amount sent', tx['cmi_amount_mad'])
     check('amountCur' not in customer.request_fields, 'no amountCur for an order in MAD')
@@ -286,6 +295,10 @@ def s_automatic_flow():
     check(customer.callback_answer == '200 ACTION=POSTAUTH', 'callback answers ACTION=POSTAUTH', customer.callback_answer)
     check(tx['state'] == 'done' and tx['cmi_payment_state'] == 'confirmed', 'payment captured', tx)
     check(ops(tx['cmi_oid'])[0]['stat'] == 'C', 'CMI captured by itself')
+    # Odoo 20's status page waits for this notification (sent when it calls /payment/process).
+    notified = sql("SELECT count(*) FROM bus_bus WHERE message LIKE %s AND message LIKE %s",
+                   ['%payment.transaction_status%', '%"' + tx['cmi_oid'] + '"%'])[0][0]
+    check(notified >= 1, 'status page notified at once (no 10-second wait)', notified)
     check(tx['cmi_next_check'], 'capture check scheduled', tx)
     replay = mock('/mock/callback', oid=tx['cmi_oid'])
     check(replay['body'] == 'ACTION=POSTAUTH', 'capture not verified yet: a repeated callback is still answered ACTION=POSTAUTH', replay)
@@ -405,7 +418,7 @@ def s_pending_checks():
     check(tx['state'] == 'draft' and tx['cmi_next_check'], 'pending payment has a check scheduled', tx)
     customer.pay('approve', lose_callback=True, follow=False)
     cron = rpc('ir.model.data', 'check_object_reference', 'payment_cmi', 'cron_check_pending_payments')[1]
-    rpc('payment.transaction', 'write', [tx['id']], {'cmi_next_check': '2020-01-01 00:00:00'})
+    rpc('payment.transaction', 'write', [tx['id']], {'cmi_next_check': '2020-01-01 00:00:00'}, context={'payment_safe_write': True})
     rpc('ir.cron', 'method_direct_trigger', [cron])
     tx = tx_of(order_id)
     check(tx['state'] == 'authorized' and tx['cmi_payment_state'] == 'pre_confirmation_required' and not tx['cmi_next_check'],
@@ -416,7 +429,7 @@ def s_pending_checks():
     Customer(order_id, token).start()
     tx = tx_of(order_id)
     for _i in range(3):
-        rpc('payment.transaction', 'write', [tx['id']], {'cmi_next_check': '2020-01-01 00:00:00'})
+        rpc('payment.transaction', 'write', [tx['id']], {'cmi_next_check': '2020-01-01 00:00:00'}, context={'payment_safe_write': True})
         rpc('ir.cron', 'method_direct_trigger', [cron])
     tx = tx_of(order_id)
     check(tx['state'] == 'draft' and tx['cmi_pending_checks'] == 3 and not tx['cmi_next_check'],

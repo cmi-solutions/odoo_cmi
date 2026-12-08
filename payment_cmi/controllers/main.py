@@ -8,6 +8,7 @@ from odoo.exceptions import ValidationError
 from odoo.http import request
 from odoo.tools import consteq
 
+from odoo.addons.payment.controllers.payment_status import PaymentStatus
 from odoo.addons.payment_cmi import const
 from odoo.addons.payment_cmi.lib.protocol import log_safe
 
@@ -27,7 +28,8 @@ class CmiController(http.Controller):
         oid = log_safe(data.get('oid') or data.get('ReturnOid'))
         _logger.info("CMI server callback received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
         try:
-            tx_sudo = request.env['payment.transaction'].sudo()._cmi_tx_from_message(data)
+            tx_sudo = request.env['payment.transaction'].sudo().with_context(
+                payment_safe_write=True)._cmi_tx_from_message(data)
             answer = tx_sudo._cmi_process_message(data, is_server_callback=True)
         except ValidationError as error:
             request.env.cr.rollback()
@@ -55,7 +57,8 @@ class CmiController(http.Controller):
             oid = log_safe(data.get('oid') or data.get('ReturnOid'))
             _logger.info("CMI browser return received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
             try:
-                tx_sudo = request.env['payment.transaction'].sudo()._cmi_tx_from_message(data)
+                tx_sudo = request.env['payment.transaction'].sudo().with_context(
+                    payment_safe_write=True)._cmi_tx_from_message(data)
                 tx_sudo._cmi_process_message(data, is_server_callback=False)
             except ValidationError as error:
                 request.env.cr.rollback()
@@ -68,7 +71,7 @@ class CmiController(http.Controller):
     @http.route(const.CANCEL_ROUTE, type='http', auth='public', methods=['GET'])
     def cmi_cancel(self, reference=None, access_token=None, **_kwargs):
         """ The customer clicked Cancel on CMI's page. It never undoes a payment. """
-        tx_sudo = request.env['payment.transaction'].sudo().search(
+        tx_sudo = request.env['payment.transaction'].sudo().with_context(payment_safe_write=True).search(
             [('reference', '=', reference or ''), ('provider_code', '=', 'cmi')], limit=1)
         if not tx_sudo or not access_token or not consteq(str(access_token), tx_sudo._cmi_cancel_token()):
             return request.make_response('Invalid CMI cancellation request.', status=400)
@@ -82,3 +85,17 @@ class CmiController(http.Controller):
     @staticmethod
     def _cmi_text(text, status=200):
         return request.make_response(text, headers=[('Content-Type', 'text/plain; charset=utf-8')], status=status)
+
+
+class CmiPaymentStatus(PaymentStatus):
+
+    @http.route()
+    def payment_process(self):
+        """ Override of `payment`: Odoo 20's status page waits for the notification of the
+        payment's processing. CMI's result is already applied when the customer lands there (from
+        CMI's callback or the customer's return), so nothing would notify it: the page would wait
+        10 seconds. For a CMI payment, finish the post-processing and notify the page now. """
+        super().payment_process()
+        tx_sudo = self._get_monitored_transaction()
+        if tx_sudo.provider_code == 'cmi':
+            tx_sudo._try_post_process()

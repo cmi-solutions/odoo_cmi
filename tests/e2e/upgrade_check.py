@@ -8,7 +8,7 @@ checks = {
     'credentials kept': provider.cmi_merchant_id == '600000001' and provider.sudo().cmi_merchant_key == 'TEST_store_key_2026',
     'prefix generated': bool(provider.cmi_oid_prefix) and provider.cmi_oid_prefix.startswith('OD'),
     'Standard Kit by default': provider.cmi_kit_type == 'standard',
-    'card methods only': sorted(provider.with_context(active_test=False).payment_method_ids.mapped('code')) == ['card', 'maestro', 'mastercard', 'visa'],
+    'card methods only': sorted(provider.payment_method_ids.filtered('active').mapped('code')) == ['card', 'maestro', 'mastercard', 'visa'],
     'redirect form updated': provider.redirect_form_view_id == env.ref('payment_cmi.redirect_form')
         and 'cmi_fields' in provider.redirect_form_view_id.arch and 'v1_field' not in provider.redirect_form_view_id.arch,
     '1.x payment keeps its OrderId (reference)': tx._cmi_get_oid() == 'V1-ORDER-1' and tx._cmi_find_by_oid('V1-ORDER-1') == tx,
