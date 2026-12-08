@@ -11,11 +11,11 @@ There is one package per Odoo version. Download the one matching your Odoo from 
 | Your Odoo | Branch | Release | File to download |
 | --- | --- | --- | --- |
 | 17.0 | [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) | `v2.0.0-odoo17` | `cmi_odoo_v2.0.0-odoo17.zip` |
-| 18.0 | `version_18` (coming) | | |
+| 18.0 | [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) | `v2.0.0-odoo18` | `cmi_odoo_v2.0.0-odoo18.zip` |
 | 19.0 | `version_19` (coming) | | |
 | 20.0 | `version_20` (coming) | | |
 
-This branch is the **Odoo 17.0** module, tested on Odoo 17.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 17.0 Enterprise.
+This branch is the **Odoo 18.0** module, tested on Odoo 18.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 18.0 Enterprise.
 
 ## Features
 
@@ -39,7 +39,7 @@ This branch is the **Odoo 17.0** module, tested on Odoo 17.0 Community with Post
 
 ## Installation
 
-1. Download `cmi_odoo_v2.0.0-odoo17.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
+1. Download `cmi_odoo_v2.0.0-odoo18.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
 2. Unzip it in one of your Odoo's addons folders (`--addons-path`). You get a `payment_cmi` folder.
 3. Restart Odoo, then in **Apps** click **Update Apps List**, search for **CMI** and click **Activate** (or **Upgrade** if version 1.x is installed).
 
@@ -161,6 +161,6 @@ Contact CMI's e-commerce support for your credentials and test cards. Report a p
 
 - `payment_cmi/lib/`: the CMI protocol (signature, XML API, status rules), without Odoo. `python tests/unit/test_lib.py` runs its tests, including signatures computed by CMI's PHP code (`tests/unit/fixtures/php_parity.json`).
 - `payment_cmi/tests/`: Odoo tests with a fake CMI API (`odoo -d <db> -i payment_cmi --test-tags /payment_cmi --stop-after-init`). Run them on a **new, empty database**: Odoo's accounting test base, used by `test_cmi_after_capture.py`, fails on a database that already has journal entries.
-- `tests/e2e/`: a test bench with Odoo 17 and a mock of CMI, see its [README](tests/e2e/README.md).
+- `tests/e2e/`: a test bench with Odoo 18 and a mock of CMI, see its [README](tests/e2e/README.md).
 - `payment_cmi/NOTICE`: the license of the code taken from the cmi-python SDK (MIT).
 - Translations: `tests/e2e/export_pot.sh` regenerates `payment_cmi/i18n/payment_cmi.pot`; update `fr.po` from it.

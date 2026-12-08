@@ -59,8 +59,7 @@ class SaleOrder(models.Model):
         """ CMI actions panel of the sales orders (RPC): runs on the order's CMI payment. """
         self.ensure_one()
         # The user must be able to read the order (record rules: e.g. "own documents only").
-        self.check_access_rights('read')
-        self.check_access_rule('read')
+        self.check_access('read')
         tx = self.sudo().transaction_ids._cmi_main_transaction()
         if not tx:
             raise UserError(_("This order has no CMI payment."))
@@ -87,7 +86,7 @@ class SaleOrder(models.Model):
                     picking.action_confirm()
                 picking.action_assign()
                 for move in picking.move_ids.filtered(lambda m: m.state not in ('done', 'cancel')):
-                    if move.product_id.type == 'product':
+                    if move.product_id.is_storable:
                         # Stocked product: only what is reserved, never negative stock.
                         if float_compare(move.quantity, move.product_uom_qty,
                                          precision_rounding=move.product_uom.rounding) < 0:
@@ -111,7 +110,7 @@ class SaleOrder(models.Model):
     def _get_view_cache_key(self, view_id=None, view_type='form', **options):
         """ Override of `base`: the CMI Actions column depends on the CMI settings. """
         key = super()._get_view_cache_key(view_id, view_type, **options)
-        if view_type == 'tree':
+        if view_type == 'list':
             key += (self.env['payment.provider']._cmi_any_api_enabled(),)
         return key
 
@@ -120,7 +119,7 @@ class SaleOrder(models.Model):
         """ Override of `base`: like the WooCommerce module, the CMI Actions column is only shown
         with the Complete Kit and its API credentials (otherwise the actions would fail). """
         arch, view = super()._get_view(view_id, view_type, **options)
-        if view_type == 'tree' and not self.env['payment.provider']._cmi_any_api_enabled():
+        if view_type == 'list' and not self.env['payment.provider']._cmi_any_api_enabled():
             for node in arch.xpath("//field[@name='cmi_panel']"):
                 node.getparent().remove(node)
         return arch, view

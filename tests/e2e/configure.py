@@ -1,9 +1,9 @@
-# Bench setup, run with: docker compose run --rm -T odoo odoo shell -d odoo17 --no-http < configure.py
+# Bench setup, run with: docker compose run --rm -T odoo odoo shell -d odoo18 --no-http < configure.py
 # Company in MAD, EUR active with a rate, the CMI provider in test mode on the mock (Complete
 # Kit), a product and a customer. Idempotent.
 from odoo import Command
 
-env['ir.config_parameter'].set_param('web.base.url', 'http://localhost:8130')
+env['ir.config_parameter'].set_param('web.base.url', 'http://localhost:8132')
 env['ir.config_parameter'].set_param('web.base.url.freeze', 'True')
 
 # install.sh loads French (to check the translation): keep English the bench's language, which
@@ -29,13 +29,13 @@ provider.write({
     'is_published': True,
     'cmi_merchant_id': '600000001',
     'cmi_merchant_key': 'TEST_store_key_2026',
-    'cmi_url_gateway': 'http://localhost:8131/fim/est3Dgate',
+    'cmi_url_gateway': 'http://localhost:8133/fim/est3Dgate',
     'cmi_kit_type': 'complete',
     'cmi_api_url': 'http://cmi-mock:8000/fim/api',
     'cmi_api_username': 'apiuser',
     'cmi_api_password': 'apipass',
     'capture_manually': True,
-    'cmi_oid_prefix': 'OD17',
+    'cmi_oid_prefix': 'OD18',
 })
 print('provider', provider.id, provider.state, provider.cmi_api_enabled, provider.payment_method_ids.mapped('code'))
 

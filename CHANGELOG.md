@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (Odoo 17)
+## 2.0.0 (Odoo 18)
 
 A major update. Some things now work differently, so please read **Before you update** and **Changes to how the module works** before installing it.
 
@@ -47,7 +47,7 @@ A major update. Some things now work differently, so please read **Before you up
 
 ### Fixes
 
-- **CMI's messages are verified:** version 1.x checked CMI's signature in methods Odoo 17 no longer calls, so a message posted to the callback address could mark an order paid without a payment. Every message is now checked (signature, then amount) before anything changes.
+- **CMI's messages are verified:** version 1.x checked CMI's signature in methods Odoo 18 no longer calls, so a message posted to the callback address could mark an order paid without a payment. Every message is now checked (signature, then amount) before anything changes.
 - Orders in another currency were charged their amount as MAD (100 EUR charged 100 MAD): they are now converted.
 - A message from CMI is matched to its own payment only: 1.x could pick another payment whose reference starts the same way.
 - A late or repeated message from CMI can no longer change a payment that was already captured, authorized, voided or refunded.

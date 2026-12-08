@@ -1,4 +1,4 @@
-# Unit tests of the CMI protocol library, and the module's Odoo tests on Odoo 17 (fake CMI API,
+# Unit tests of the CMI protocol library, and the module's Odoo tests on Odoo 18 (fake CMI API,
 # no network). The end-to-end bench (tests/e2e) runs locally with Docker.
 name: CI
 
@@ -23,7 +23,7 @@ jobs:
   odoo:
     runs-on: ubuntu-latest
     container:
-      image: odoo:17.0
+      image: odoo:18.0
       options: --user root
     services:
       db:

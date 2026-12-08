@@ -27,7 +27,6 @@ class CmiController(http.Controller):
         try:
             tx_sudo = request.env['payment.transaction'].sudo()._get_tx_from_notification_data('cmi', data)
             answer = tx_sudo._cmi_process_message(data, is_server_callback=True)
-            tx_sudo._execute_callback()
         except ValidationError as error:
             request.env.cr.rollback()
             _logger.warning("CMI server callback refused (OrderId %s): %s", oid, error)

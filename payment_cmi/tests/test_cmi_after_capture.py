@@ -22,7 +22,7 @@ class TestCmiAfterCapture(CmiCommon, AccountPaymentCommon):
         cls.pricelist_mad = cls.env['product.pricelist'].create({'name': 'MAD', 'currency_id': cls.currency_mad.id})
 
     def setUp(self):
-        self.enable_reconcile_after_done_patcher = False  # the accounting is what these tests check
+        self.enable_post_process_patcher = False  # the accounting is what these tests check
         super().setUp()
 
     def _paid_order(self, after_capture, manual=False):
@@ -38,8 +38,8 @@ class TestCmiAfterCapture(CmiCommon, AccountPaymentCommon):
             self._preauthorize(tx)
         else:
             tx._cmi_process_message(self._callback_data(tx), is_server_callback=True)
-            with mute_logger('odoo.addons.sale.models.payment_transaction'):
-                tx._finalize_post_processing()  # what the payment status page or Odoo's cron does
+        with mute_logger('odoo.addons.sale.models.payment_transaction'):
+            tx._post_process()  # what the payment status page or Odoo's cron does
         return order, tx
 
     def assertPaidInvoice(self, order, tx):

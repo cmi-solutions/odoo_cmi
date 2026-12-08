@@ -51,11 +51,11 @@
                         any rate, CMI is not offered for that currency.
                     </div>
                     <field name="cmi_rate_ids" nolabel="1" colspan="2">
-                        <tree editable="bottom">
+                        <list editable="bottom">
                             <field name="currency_id" options="{'no_create': True}"/>
                             <field name="rate" string="1 MAD ="/>
                             <field name="mad_per_unit"/>
-                        </tree>
+                        </list>
                     </field>
                 </group>
             </group>

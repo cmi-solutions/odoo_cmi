@@ -699,7 +699,7 @@ class PaymentTransaction(models.Model):
               amount=protocol.format_amount(split['mad']), reason=reason or ''))
         try:
             with self.env.cr.savepoint():
-                refund_tx._finalize_post_processing()
+                refund_tx._post_process()
         except Exception:  # noqa: BLE001 - the cron retries; the refund itself is done
             _logger.exception("CMI: post-processing of refund %s failed; Odoo's cron will retry it.", refund_tx.reference)
         return refund_tx
@@ -1081,12 +1081,12 @@ class PaymentTransaction(models.Model):
             return
         try:
             with self.env.cr.savepoint():
-                self._finalize_post_processing()
+                self._post_process()
         except Exception:  # noqa: BLE001 - Odoo's scheduled action retries it; the capture is done
             _logger.exception("CMI: post-processing of %s failed; Odoo's scheduled action will retry it.", self.reference)
 
-    def _reconcile_after_done(self):
-        """ Override of `payment`: apply the provider's "After a Captured Payment" choice. Sales
+    def _post_process(self):
+        """ Override of `sale`: apply the provider's "After a Captured Payment" choice. Sales
         confirms the orders first (see _check_amount_and_confirm_order, where they are invoiced),
         then the accounting payment is created and pays the invoice. """
         after_capture = self.filtered(
@@ -1096,7 +1096,7 @@ class PaymentTransaction(models.Model):
         # With Sales' "Automatic Invoice", Odoo invoices (and e-mails) every paid order itself.
         odoo_invoices = str2bool(self.env['ir.config_parameter'].sudo().get_param('sale.automatic_invoice'))
         to_invoice = self.browse() if odoo_invoices else after_capture
-        super(PaymentTransaction, self.with_context(cmi_invoice_tx_ids=to_invoice.ids))._reconcile_after_done()
+        super(PaymentTransaction, self.with_context(cmi_invoice_tx_ids=to_invoice.ids))._post_process()
         if to_invoice and not self.env.context.get('skip_sale_auto_invoice_send'):
             to_invoice._send_invoice()
         # The delivery waits until CMI's capture is verified (Complete Kit): see _cmi_on_capture_verified.
@@ -1195,8 +1195,7 @@ class PaymentTransaction(models.Model):
         provider = self.provider_id
         api_enabled = provider._cmi_has_api_configuration()
         # The user's own rights, also when the panel is computed in sudo mode.
-        can_act = api_enabled and self.env['payment.transaction'].with_user(self.env.uid).check_access_rights(
-            'write', raise_exception=False)
+        can_act = api_enabled and self.env['payment.transaction'].with_user(self.env.uid).has_access('write')
         cmi_payment_state = self.cmi_payment_state or ''
         balance = self._cmi_refund_balance()
         values = {

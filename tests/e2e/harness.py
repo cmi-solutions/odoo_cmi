@@ -19,8 +19,8 @@ import requests
 
 ODOO = 'http://odoo:8069'
 MOCK = 'http://cmi-mock:8000'
-DB = 'odoo17'
-INTERNAL = {'localhost:8130': 'odoo:8069', 'localhost:8131': 'cmi-mock:8000'}
+DB = 'odoo18'
+INTERNAL = {'localhost:8132': 'odoo:8069', 'localhost:8133': 'cmi-mock:8000'}
 
 
 def internal(url):
@@ -222,7 +222,7 @@ def s_manual_flow():
     check(customer.return_status in (302, 303) and customer.return_location.endswith('/payment/status'),
           'browser return redirects to /payment/status', (customer.return_status, customer.return_location))
     check(tx['state'] == 'authorized' and tx['cmi_payment_state'] == 'pre_confirmation_required', 'payment pre-authorized', tx)
-    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD17'), 'OrderId = prefix + reference', tx['cmi_oid'])
+    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD18'), 'OrderId = prefix + reference', tx['cmi_oid'])
     check(abs(tx['cmi_amount_mad'] - 300.0) < 0.001 and customer.request_fields['amount'] == '300.00', 'MAD amount sent', tx['cmi_amount_mad'])
     check('amountCur' not in customer.request_fields, 'no amountCur for an order in MAD')
     check(customer.request_fields['BillToName'] == 'Mohamed Alami' and customer.request_fields['tel'] == '+212 6 12 34 56 78',
@@ -658,7 +658,7 @@ def s_after_capture():
 
         # A stocked product out of stock: never validated into negative stock, left to the merchant.
         stocked = rpc('product.product', 'search', [('default_code', '=', 'CMI-STOCK')], limit=1) or [rpc(
-            'product.product', 'create', {'name': 'Stocked lamp', 'default_code': 'CMI-STOCK', 'type': 'product',
+            'product.product', 'create', {'name': 'Stocked lamp', 'default_code': 'CMI-STOCK', 'type': 'consu', 'is_storable': True,
                                           'list_price': 100.0, 'taxes_id': [(5, 0, 0)]})]
         order_id, token = new_order(product=stocked[0])
         customer = Customer(order_id, token)

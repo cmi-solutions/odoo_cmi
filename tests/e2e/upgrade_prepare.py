@@ -1,7 +1,7 @@
 # Upgrade test, step 1 (version 1.x installed): a configured provider and a payment sent by 1.x.
 provider = env.ref('payment_cmi.payment_provider_cmi')
 provider.write({'state': 'test', 'cmi_merchant_id': '600000001', 'cmi_merchant_key': 'TEST_store_key_2026',
-                'cmi_url_gateway': 'http://localhost:8131/fim/est3Dgate', 'cmi_tx_confirmation': False})
+                'cmi_url_gateway': 'http://localhost:8133/fim/est3Dgate', 'cmi_tx_confirmation': False})
 partner = env['res.partner'].create({'name': 'Client V1', 'email': 'v1@bench.test'})
 tx = env['payment.transaction'].create({
     'provider_id': provider.id, 'payment_method_id': env.ref('payment.payment_method_card').id,

@@ -2,7 +2,7 @@
 
 {
     'name': "Payment Provider: CMI",
-    'version': '17.0.2.0.0',
+    'version': '18.0.2.0.0',
     'category': 'Accounting/Payment Providers',
     'sequence': 370,
     'summary': "Card payments in Morocco with CMI (Centre Monétique Interbancaire).",
