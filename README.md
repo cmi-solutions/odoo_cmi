@@ -10,8 +10,8 @@ There is one module package per Odoo version, each on its own branch. Check your
 | --- | --- | --- | --- |
 | **17.0** | 2.0.0 | [Release `v2.0.0-odoo17`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo17): file `cmi_odoo_v2.0.0-odoo17.zip` | branch [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) |
 | **18.0** | 2.0.0 | [Release `v2.0.0-odoo18`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo18): file `cmi_odoo_v2.0.0-odoo18.zip` | branch [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) |
-| **19.0** | 2.0.0 | Release `v2.0.0-odoo19` (to be published): file `cmi_odoo_v2.0.0-odoo19.zip` | branch [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) |
-| **20.0** | 2.0.0 | Release `v2.0.0-odoo20` (to be published): file `cmi_odoo_v2.0.0-odoo20.zip` | branch [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) |
+| **19.0** | 2.0.0 | [Release `v2.0.0-odoo19`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo19): file `cmi_odoo_v2.0.0-odoo19.zip` | branch [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) |
+| **20.0** | 2.0.0 | [Release `v2.0.0-odoo20`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo20): file `cmi_odoo_v2.0.0-odoo20.zip` | branch [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) |
 
 All releases: **[Releases](https://github.com/cmi-solutions/odoo_cmi/releases)**. Module versions are released as `vX.Y.Z-odoo17`, `vX.Y.Z-odoo18`, and so on.
 
