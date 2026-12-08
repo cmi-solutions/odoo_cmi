@@ -8,8 +8,8 @@ There is one module package per Odoo version, each on its own branch. Check your
 
 | Your Odoo | Module | Download | Code and documentation |
 | --- | --- | --- | --- |
-| **17.0** | 2.0.0 | Release `v2.0.0-odoo17` (to be published): file `cmi_odoo_v2.0.0-odoo17.zip` | branch [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) |
-| **18.0** | 2.0.0 | Release `v2.0.0-odoo18` (to be published): file `cmi_odoo_v2.0.0-odoo18.zip` | branch [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) |
+| **17.0** | 2.0.0 | [Release `v2.0.0-odoo17`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo17): file `cmi_odoo_v2.0.0-odoo17.zip` | branch [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) |
+| **18.0** | 2.0.0 | [Release `v2.0.0-odoo18`](https://github.com/cmi-solutions/odoo_cmi/releases/tag/v2.0.0-odoo18): file `cmi_odoo_v2.0.0-odoo18.zip` | branch [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) |
 | **19.0** | coming | | branch `version_19` |
 | **20.0** | coming | | branch `version_20` |
 
