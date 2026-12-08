@@ -1,0 +1,1810 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_cmi
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 09:47+0000\n"
+"PO-Revision-Date: 2026-12-08 09:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/sale_order.py:0
+#, python-format
+msgid "%(picking)s: not enough stock of %(product)s."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "%s MAD refunded on CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/sale_order.py:0
+#, python-format
+msgid "%s needs to be validated by hand."
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "1 MAD ="
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid ""
+"A refund through the CMI API is immediate and final: the funds are returned "
+"to the customer."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_api_password
+msgid "API Password"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_api_username
+msgid "API Username"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "API management"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_after_capture
+msgid "After a Captured Payment"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Already refunded"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Amount charged by CMI"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_amount_mad
+msgid "Amount charged by CMI (MAD)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Amount to refund (MAD)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "An operation is already in progress for this payment."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_lang__ar
+msgid "Arabic"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__pre_confirmation_required
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__pre_confirmation_required
+msgid "Authorized (to confirm)"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_lang__auto
+msgid "Auto (customer's language)"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_pending_checks
+msgid "Automatic CMI checks done"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_auto_redirect
+msgid "Automatic Redirect"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__code__cmi
+#: model:payment.provider,name:payment_cmi.payment_provider_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_transaction_form
+#, python-format
+msgid "CMI"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "CMI API Refund"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_api_url
+#, python-format
+msgid "CMI API URL"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_api_enabled
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_api_enabled
+#: model:ir.model.fields,field_description:payment_cmi.field_sale_order__cmi_api_enabled
+msgid "CMI API actions available"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_panel
+#: model:ir.model.fields,field_description:payment_cmi.field_sale_order__cmi_panel
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_transaction_form
+#: model_terms:ir.ui.view,arch_db:payment_cmi.sale_order_tree
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_order_form
+#, python-format
+msgid "CMI Actions"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_kit_type
+msgid "CMI Kit"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model,name:payment_cmi.model_payment_cmi_rate
+msgid "CMI Manual Exchange Rate"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_oid
+#: model:ir.model.fields,field_description:payment_cmi.field_sale_order__cmi_oid
+msgid "CMI Order ID"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_sale_order__cmi_transaction_id
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_order_form
+msgid "CMI Payment"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_payment_state
+#: model:ir.model.fields,field_description:payment_cmi.field_sale_order__cmi_payment_state
+#: model_terms:ir.ui.view,arch_db:payment_cmi.sale_order_tree
+#, python-format
+msgid "CMI Status"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid ""
+"CMI always charges in Moroccan dirham (MAD). Orders in another currency are\n"
+"                        converted with Odoo's currency rates (MAD and the currency must both be active\n"
+"                        with a rate). A rate entered below takes precedence for its currency. Without\n"
+"                        any rate, CMI is not offered for that currency."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI approved %(charged)s MAD, but this payment sent %(sent)s MAD. The "
+"payment was left as it is: check it in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI approved a payment for this order after the customer cancelled it on "
+"CMI's page (OrderId %(oid)s, TransId %(transid)s). It was not captured: void"
+" it with Void in the CMI actions of the payment, or capture it in the CMI "
+"back office if you accept the order."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI approved the payment, but its server callback did not reach the shop, so"
+" CMI has only pre-authorized it: capture it in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI approved the payment, but its server callback did not reach the shop, so"
+" CMI has only pre-authorized it: confirm it to capture the payment, or void "
+"it."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI approved this payment in currency %s instead of MAD (504). The payment "
+"was left as it is: check it in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_auth_code
+msgid "CMI authorization code"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "CMI cancellation (Void): Order ID %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI did not capture the payment of this order (state at CMI: %s). Do not "
+"deliver it before checking the payment in the CMI back office. If CMI still "
+"holds the pre-authorization, Confirm in the CMI actions captures it."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI did not report the transaction state, so no request was sent. Please "
+"check the payment in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI did not report the transaction state. Nothing was changed; check the CMI"
+" back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI does not show an active pre-authorization for this payment, so it cannot"
+" be confirmed or voided."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_own_ids
+msgid "CMI identifiers"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI message ignored: it reports %(result)s (ProcReturnCode %(code)s) but the"
+" CMI payment is already %(state)s."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI payment confirmed and captured through the CMI API (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI payment confirmed and captured."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI payment refused: %(message)s (ProcReturnCode %(code)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI payment to check"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI pre-authorization received: confirm it to capture the payment."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI pre-authorization voided through the CMI API (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI rejected the confirmation request."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI rejected the refund request."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "CMI rejected the void request."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI shows %(amount)s MAD refunded in the CMI back office, but Odoo could not"
+" record it: %(error)s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI shows %(cmi)s MAD already refunded on this payment, but Odoo has "
+"recorded only %(odoo)s MAD: a refund was probably made in the CMI back "
+"office. Click Check CMI to update the payment, then refund the remaining "
+"balance."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_trans_stat
+msgid "CMI transaction status"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "CMI's API could not be reached: %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "CMI's API returned HTTP error %s."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"CMI's approval has no readable amount (%s). The payment was left as it is: "
+"check it in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_url_gateway
+msgid ""
+"CMI's hosted payment page, e.g. https://testpayment.cmi.co.ma/fim/est3Dgate "
+"(test) or https://payment.cmi.co.ma/fim/est3Dgate (production)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "CMI: %s"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_sales_order_filter
+msgid "CMI: cancelled by the customer"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_sales_order_filter
+msgid "CMI: captured"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.actions.server,name:payment_cmi.cron_check_pending_payments_ir_actions_server
+msgid "CMI: check pending payments"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_sales_order_filter
+msgid "CMI: refunded"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid ""
+"CMI: the %(field)s must start with https:// when the provider is enabled "
+"(%(url)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid ""
+"CMI: the Complete Kit requires the API credentials provided by CMI (API URL,"
+" username and password). Enter them, or choose the Standard Kit."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid ""
+"CMI: the Store Key must not contain the word \"SKS\". Ask CMI for a new "
+"Store Key."
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.view_sales_order_filter
+msgid "CMI: to confirm"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Cancel"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Cancel this pre-authorization on CMI (Void)"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__client_cancelled
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__client_cancelled
+msgid "Cancelled by the customer"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Capture check: CMI shows the payment captured (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__confirmed
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__confirmed
+#, python-format
+msgid "Captured"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Captured on CMI (%(label)s, TransId %(transid)s). Shipment possible."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_masked_pan
+msgid "Card"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Card payment in %s is temporarily unavailable. Please contact the store."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_transaction_form
+#, python-format
+msgid "Check CMI"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: CMI answered but did not report the transaction state. Nothing "
+"was changed; please check it in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: a refund of %s MAD made in the CMI back office was recorded in "
+"Odoo."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: declined by the bank (ProcReturnCode %(code)s, %(error)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: no transaction found on CMI (%s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: payment captured on CMI (%(label)s, TransId %(transid)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: payment confirmed as captured on CMI (%(label)s, TransId "
+"%(transid)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: payment partially refunded on CMI (%(refunded)s of %(captured)s "
+"MAD)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: payment refunded on CMI (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: pre-authorization confirmed on CMI (TransId %s), awaiting "
+"capture."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: pre-authorization verified on CMI (AuthCode %(auth)s, TransId "
+"%(transid)s). Confirm it to capture the payment."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: the payment was captured on CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Check CMI: the transaction is voided on CMI (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Check CMI: transaction declined on CMI (ProcReturnCode %(code)s, %(error)s)."
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid ""
+"Checked: CMI only pre-authorizes the card; you confirm (capture) or void each payment\n"
+"                    from the sales order (Complete Kit) or in the CMI back office.\n"
+"                    Unchecked: payments are captured as soon as CMI approves them."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_invoice_after_capture
+msgid ""
+"Checked: while a payment is only pre-authorized, its sales order shows "
+"\"Nothing to Invoice\"; it becomes \"To Invoice\" once CMI has captured the "
+"payment (Confirm). Unchecked: Odoo's default, \"To Invoice\" as soon as the "
+"order is confirmed, which Odoo does when the card is pre-authorized."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_merchant_id
+msgid "Client ID"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_api_enabled
+#: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_api_enabled
+msgid "Complete Kit with its API credentials."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_kit_type__complete
+msgid "Complete Kit: with API management (Confirm, Void, Refund, Check CMI)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Confirm"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Confirm and capture this pre-authorized payment on CMI (PostAuth)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "Confirm and invoice"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Confirm anyway"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Confirm cancellation (cannot be undone)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Confirm refund (cannot be undone)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "Confirm the order"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Confirm this payment? Order ID %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "Confirm, invoice and deliver"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Could not verify the transaction with CMI, so no request was sent: %s"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "Currencies"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Declined"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Declined on CMI: %(error)s (code %(code)s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Delivery %s validated after the CMI payment."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_oid_prefix
+msgid ""
+"Each payment is sent to CMI as prefix + Odoo reference, for example "
+"OD7F3A-S00042. The prefix keeps this shop's payments apart from any other "
+"website using the same CMI account: give each website a different prefix. "
+"Letters, digits, \"-\" and \"_\", 20 characters at most. Payments already "
+"sent to CMI keep their identifier."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_auto_redirect
+msgid ""
+"Enabled: CMI sends the customer back to your shop as soon as the payment is finished.\n"
+"Disabled: the customer stays on CMI's result page and returns to the shop themselves."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_lang__en
+msgid "English"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Enter a valid amount."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Error"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_oid_example
+msgid "Example"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__failed
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_sent_at
+msgid "First sent to CMI"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_lang__fr
+msgid "French"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Go back"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_cmi_rate__rate
+msgid ""
+"How much of the currency 1 MAD is worth. Example: if 1 MAD = 0.0926 EUR, "
+"enter 0.0926; a 100 EUR order is then charged 1,079.91 MAD. Entering the "
+"rate the wrong way round (e.g. 10.8) would charge far too little: check the "
+"amount on CMI's page during your test."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "In progress"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Invalid refund amount."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Invalid signature."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_invoice_after_capture
+msgid "Invoice Captured Payments Only"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Keep the order"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_last_sync
+msgid "Last CMI check"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_last_response
+msgid "Last CMI message"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "MAD"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_mad_rate
+msgid ""
+"MAD per 1 unit of the transaction currency, frozen when the payment was sent"
+" to CMI."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__mad_per_unit
+msgid "MAD per unit"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_mad_rate
+msgid "MAD rate"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_rate_ids
+msgid "Manual Exchange Rates"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "N/A"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_next_check
+msgid "Next automatic CMI check"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "No transaction found matching OrderId %s."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "No transaction found on CMI: the customer probably left before paying."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__capture_failed
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__capture_failed
+msgid "Not captured (check CMI)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Not found"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Not sent"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Not this payment"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Nothing is left to refund on this payment."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Only a CMI pre-authorized payment can be confirmed."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Only a CMI pre-authorized payment can be voided. A captured payment must be "
+"refunded."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.constraint,message:payment_cmi.constraint_payment_cmi_rate_provider_currency_uniq
+msgid "Only one CMI rate per currency."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_rate_ids
+msgid ""
+"Optional. CMI always charges in MAD: other currencies are converted with "
+"Odoo's own currency rates, unless you enter a rate here for a currency, "
+"which then takes precedence."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Order ID %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Order ID %s exists in the CMI back office but belongs to another "
+"transaction, not to this payment. No request was sent to CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Order ID %s was not found in the CMI back office. No request was sent to "
+"CMI."
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "Order ID sent to CMI"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_oid_prefix
+msgid "Order Identifier Prefix"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Partial amount"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__partially_refunded
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__partially_refunded
+#, python-format
+msgid "Partially refunded"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_lang
+msgid "Payment Page Language"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_url_gateway
+#, python-format
+msgid "Payment Page URL"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model,name:payment_cmi.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model,name:payment_cmi.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Payment cancelled by the customer on CMI's page."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Payment confirmed and captured on CMI."
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "Payment page"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Payment partially refunded on CMI (%(refunded)s of %(captured)s MAD)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Payment refunded on CMI (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Pending bank confirmation"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Pending bank confirmation on CMI (PN)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Pre-authorization voided on CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Pre-authorized"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Pre-authorized on CMI (AuthCode %(auth)s, TransId %(transid)s). Awaiting "
+"capture; shipment not possible yet."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Read the payment status from CMI and update the payment"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Reason (optional)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Refund"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Refund (%s MAD)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Refund from the CMI back office"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Refund made in the CMI back office (%s MAD)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Refund the remaining balance (%s MAD)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Refund this payment, fully or partly, on CMI (Credit)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Refund through the CMI API (%(amount)s MAD). %(reason)s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"Refund through the CMI API: %(amount)s MAD%(order)s (TransId %(transid)s). "
+"Total refunded: %(refunded)s / %(total)s MAD. Reason: %(reason)s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Refundable balance"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__refunded
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__refunded
+#, python-format
+msgid "Refunded"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_transaction__cmi_refunded_mad
+msgid "Refunded through CMI (MAD)"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "Refunded: %s MAD"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Reversal required"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Reversal required on CMI (R)."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model,name:payment_cmi.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__initiated
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__initiated
+msgid "Sent to CMI"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Settled"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_kit_type
+msgid ""
+"Standard Kit: customers pay on CMI's page; you confirm, void and refund payments in the CMI back office.\n"
+"Complete Kit: adds a CMI Actions column to the sales orders, to confirm, void, refund and check payments from Odoo. It requires the API credentials provided by CMI."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_provider__cmi_kit_type__standard
+msgid "Standard Kit: hosted payment page only"
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_provider__cmi_merchant_key
+msgid "Store Key"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI API is not configured: choose the Complete Kit and enter the API "
+"URL, username and password in the CMI settings."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_cmi_rate.py:0
+#, python-format
+msgid "The CMI exchange rate for %s must be a positive number."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI payment of this order was voided, but the order could not be "
+"cancelled: %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI payment of this order was voided. The order was not cancelled "
+"because it is already delivered or invoiced: cancel it yourself if needed."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI payment was captured, but the delivery could not be validated "
+"automatically (%s). Validate it yourself."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI payment was captured, but this order could not be fully invoiced: "
+"create the invoice yourself."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The CMI transaction for order ID %s cannot be matched to this payment (no "
+"payment confirmation or amount was recorded). No request was sent to CMI; "
+"please manage it from the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "The MAD amount charged by CMI was not recorded for this older payment."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_amount_mad
+msgid "The MAD amount sent to CMI. Refunds are calculated from it."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_api_url
+msgid ""
+"The XML API address, e.g. https://testpayment.cmi.co.ma/fim/api (test) or "
+"https://payment.cmi.co.ma/fim/api (production). It is not the payment page "
+"URL."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid "The amount exceeds the refundable balance (%s MAD)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The customer clicked Cancel on CMI's page, but this payment has a payment on"
+" CMI or its status could not be checked (%s). Nothing was cancelled: if the "
+"customer wants to cancel, void or refund the payment yourself."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The customer clicked Cancel on CMI's payment page without paying (OrderId "
+"%s). Nothing was charged. The quotation stays open: the customer can still "
+"pay it."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_oid
+msgid "The identifier of this payment in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "The payment was updated to match CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The refund amount (%(amount)s MAD) exceeds the remaining balance "
+"(%(remaining)s MAD)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"The refund history of this payment could not be read from CMI, so the refund"
+" was not sent (to avoid refunding twice). Try again in a moment, or check "
+"the payment in the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_merchant_key
+msgid ""
+"The secret hash key set in your CMI Merchant Center. It secures the messages"
+" between your shop and CMI, and must not contain the word \"SKS\"."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/sale_order.py:0
+#, python-format
+msgid "This order has no CMI payment."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This payment is already cancelled."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This payment is already captured on CMI. Use Refund instead."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This payment is already captured."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"This payment is not captured on CMI, so it cannot be refunded. Void the pre-"
+"authorization instead."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"This payment is not captured, so it cannot be refunded. Void the pre-"
+"authorization instead."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"This payment was made in another currency before the module recorded the MAD"
+" amount charged by CMI, so the exact refund amount cannot be calculated. "
+"Please refund it from the CMI back office."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This payment was never sent to CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid ""
+"This payment was pre-authorized %s days ago. We recommend informing the "
+"customer before you confirm. A charge they no longer expect can lead to a "
+"chargeback later."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This transaction is already voided on CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "This transaction was not paid with CMI."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid ""
+"To pay by card with CMI, please enter your first and last name in Latin "
+"letters (for example: Mohamed Alami)."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_transaction__cmi_own_ids
+msgid ""
+"TransId / HostRefNum values received from CMI for this payment: they prove "
+"which CMI transactions belong to it."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Transaction declined."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Transaction in progress on CMI, not finalized (NW)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Transaction voided on CMI (TransId %s)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Unexpected CMI answer: %s"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Unknown"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_provider.py:0
+#, python-format
+msgid "Unknown CMI API request type."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "Unknown CMI action."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,field_description:payment_cmi.field_payment_cmi_rate__rate
+msgid "Value of 1 MAD"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Void"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#: model:ir.model.fields.selection,name:payment_cmi.selection__payment_transaction__cmi_payment_state__voided
+#: model:ir.model.fields.selection,name:payment_cmi.selection__sale_order__cmi_payment_state__voided
+#, python-format
+msgid "Voided"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.xml:0
+#, python-format
+msgid "Warning: this action cannot be undone."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-javascript
+#: code:addons/payment_cmi/static/src/cmi_actions/cmi_actions.js:0
+#, python-format
+msgid ""
+"Warning: this action cannot be undone. The CMI payment authorization will be"
+" permanently cancelled with the customer's bank, the funds held on the card "
+"are released immediately, and this payment can never be confirmed or charged"
+" later. Unless it is already delivered or invoiced, the sales order is "
+"cancelled too."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_after_capture
+msgid ""
+"What Odoo does with the sales order once CMI has captured its payment (at once, or when you confirm a pre-authorization):\n"
+"- Confirm the order: Odoo's usual behaviour.\n"
+"- Confirm and invoice: the invoice is created, posted and marked as paid by the CMI payment, and sent to the customer if an invoice e-mail template is set in the Sales settings.\n"
+"- Confirm, invoice and deliver: the delivery is validated too (Inventory app).\n"
+"With the Sales setting \"Automatic Invoice\", Odoo invoices every paid order itself."
+msgstr ""
+
+#. module: payment_cmi
+#: model:ir.model.fields,help:payment_cmi.field_payment_provider__cmi_merchant_id
+msgid "Your merchant Client ID provided by CMI (e.g. 600XXXXXX)."
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "a failure"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "an approval"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "https://testpayment.cmi.co.ma/fim/api"
+msgstr ""
+
+#. module: payment_cmi
+#: model_terms:ir.ui.view,arch_db:payment_cmi.payment_provider_form
+msgid "https://testpayment.cmi.co.ma/fim/est3Dgate"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "none"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "not found"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "transaction declined"
+msgstr ""
+
+#. module: payment_cmi
+#. odoo-python
+#: code:addons/payment_cmi/models/payment_transaction.py:0
+#, python-format
+msgid "unknown"
+msgstr ""

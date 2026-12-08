@@ -1,0 +1,29 @@
+.o_cmi_actions {
+    white-space: normal;
+    .btn-sm {
+        --btn-padding-y: 0.1rem;
+        --btn-padding-x: 0.4rem;
+        --btn-font-size: 0.75rem;
+        white-space: nowrap;
+    }
+    .badge {
+        font-weight: 600;
+        white-space: normal;
+        text-align: start;
+    }
+    .o_cmi_note {
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+}
+
+// In the list, the status and its notes stack; the buttons stay on one line.
+.o_list_renderer {
+    .o_cmi_status {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    .o_cmi_buttons {
+        flex-wrap: nowrap !important;
+    }
+}

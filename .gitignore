@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.log
+# The 1.x module used by tests/e2e/upgrade.sh (not part of this repository).
+tests/e2e/v1/

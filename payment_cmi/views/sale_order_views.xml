@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- CMI Status, and CMI Actions (removed by sale.order._get_view without the Complete Kit). -->
+    <record id="sale_order_tree" model="ir.ui.view">
+        <field name="name">sale.order.tree.cmi</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="after">
+                <field name="cmi_payment_state" widget="cmi_status" string="CMI Status" optional="show" width="170px"/>
+                <field name="cmi_panel" widget="cmi_actions" string="CMI Actions" optional="show" width="260px"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.cmi</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <group name="sale_info" position="before">
+                <group string="CMI Payment" name="cmi_payment" invisible="not cmi_transaction_id">
+                    <field name="cmi_transaction_id" readonly="1"/>
+                    <field name="cmi_oid"/>
+                    <field name="cmi_api_enabled" invisible="1"/>
+                    <field name="cmi_payment_state" widget="cmi_status"/>
+                    <field name="cmi_panel" widget="cmi_actions" string="CMI Actions" invisible="not cmi_api_enabled"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter" model="ir.ui.view">
+        <field name="name">sale.order.search.cmi</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="cmi_oid"/>
+            </field>
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter string="CMI: to confirm" name="cmi_to_confirm"
+                        domain="[('cmi_payment_state', 'in', ('pre_confirmation_required', 'capture_failed'))]"/>
+                <filter string="CMI: captured" name="cmi_captured"
+                        domain="[('cmi_payment_state', 'in', ('confirmed', 'partially_refunded'))]"/>
+                <filter string="CMI: refunded" name="cmi_refunded"
+                        domain="[('cmi_payment_state', '=', 'refunded')]"/>
+                <filter string="CMI: cancelled by the customer" name="cmi_client_cancelled"
+                        domain="[('cmi_payment_state', '=', 'client_cancelled')]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

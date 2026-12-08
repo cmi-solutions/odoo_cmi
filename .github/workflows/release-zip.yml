@@ -1,0 +1,25 @@
+# Attaches the installable module zip (cmi_odoo_<tag>.zip) to every published release.
+# GitHub's own "Source code" archives contain the whole repository, not an installable module.
+name: Attach module zip to release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The zip holds the payment_cmi folder, to unpack in one of Odoo's addons folders.
+      - name: Build cmi_odoo_<tag>.zip
+        run: git archive --format=zip --prefix=payment_cmi/ -o "cmi_odoo_${{ github.ref_name }}.zip" HEAD:payment_cmi
+
+      - name: Attach it to the release
+        run: gh release upload "${{ github.ref_name }}" "cmi_odoo_${{ github.ref_name }}.zip" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

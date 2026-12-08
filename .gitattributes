@@ -1,0 +1,11 @@
+# Left out of GitHub's source archives. The installable zip (release-zip.yml) holds payment_cmi/ only.
+/.github export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CHANGELOG.md export-ignore
+
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,47 @@
+# Unit tests of the CMI protocol library, and the module's Odoo tests on Odoo 17 (fake CMI API,
+# no network). The end-to-end bench (tests/e2e) runs locally with Docker.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Library unit tests
+        run: python tests/unit/test_lib.py
+
+  odoo:
+    runs-on: ubuntu-latest
+    container:
+      image: odoo:17.0
+      options: --user root
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Odoo tests
+        shell: bash
+        run: |
+          odoo --db_host db --db_user odoo --db_password odoo -d ci \
+            --addons-path="$GITHUB_WORKSPACE,/usr/lib/python3/dist-packages/odoo/addons" \
+            -i payment_cmi --test-tags /payment_cmi --without-demo=all --stop-after-init 2>&1 | tee odoo.log
+          grep -E "payment_cmi: [0-9]+ tests" odoo.log
+          grep -E "0 failed, 0 error\(s\) of [0-9]+ tests" odoo.log
+          ! grep -E " (ERROR|CRITICAL) " odoo.log

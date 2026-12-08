@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="payment_cmi.CmiStatusField">
+        <div t-if="value" class="o_cmi_actions o_cmi_status d-flex flex-wrap align-items-center gap-1">
+            <span class="badge rounded-pill" t-att-class="stateClass" t-att-title="title" t-esc="label"/>
+            <span t-if="converted" class="o_cmi_note text-muted">
+                <t t-esc="formatAmount(panel.amount)"/> <t t-esc="panel.currency"/> ≈ <t t-esc="formatAmount(panel.balance.total)"/> MAD
+            </span>
+            <span t-if="refundedTotal" class="o_cmi_note text-warning-emphasis" t-esc="refundedLabel"/>
+        </div>
+    </t>
+
+    <t t-name="payment_cmi.CmiActionsField">
+        <div t-if="panel" class="o_cmi_actions o_cmi_buttons d-flex flex-wrap align-items-center gap-1">
+            <span t-if="panel.refund_unavailable" class="o_cmi_note text-muted"
+                  title="The MAD amount charged by CMI was not recorded for this older payment.">
+                Refund from the CMI back office
+            </span>
+            <button t-if="has('confirm')" class="btn btn-sm btn-success" t-att-disabled="state.busy"
+                    title="Confirm and capture this pre-authorized payment on CMI (PostAuth)"
+                    t-on-click.stop="onConfirm">
+                <i class="fa fa-check me-1"/>Confirm
+            </button>
+            <button t-if="has('void')" class="btn btn-sm btn-danger" t-att-disabled="state.busy"
+                    title="Cancel this pre-authorization on CMI (Void)"
+                    t-on-click.stop="onVoid">
+                <i class="fa fa-times me-1"/>Void
+            </button>
+            <button t-if="has('refund')" class="btn btn-sm btn-warning" t-att-disabled="state.busy"
+                    title="Refund this payment, fully or partly, on CMI (Credit)"
+                    t-on-click.stop="onRefund">
+                <i class="fa fa-undo me-1"/><t t-esc="refundLabel"/>
+            </button>
+            <button t-if="has('check')" class="btn btn-sm btn-primary" t-att-disabled="state.busy"
+                    title="Read the payment status from CMI and update the payment"
+                    t-on-click.stop="onCheck">
+                <i class="fa me-1" t-att-class="state.busy ? 'fa-circle-o-notch fa-spin' : 'fa-refresh'"/>Check CMI
+            </button>
+        </div>
+    </t>
+
+    <t t-name="payment_cmi.CmiRefundDialog">
+        <Dialog title="title" size="'md'">
+            <div class="alert alert-warning mb-3" role="alert">
+                <strong>Warning: this action cannot be undone.</strong>
+                A refund through the CMI API is immediate and final: the funds are returned to the customer.
+            </div>
+            <p class="text-muted small mb-2" t-esc="oidLabel"/>
+            <table class="table table-sm mb-3">
+                <tbody>
+                    <tr>
+                        <td>Amount charged by CMI</td>
+                        <td class="text-end"><t t-esc="formatAmount(balance.total)"/> MAD</td>
+                    </tr>
+                    <tr>
+                        <td>Already refunded</td>
+                        <td class="text-end"><t t-esc="formatAmount(balance.refunded)"/> MAD</td>
+                    </tr>
+                    <tr class="fw-bold">
+                        <td>Refundable balance</td>
+                        <td class="text-end"><t t-esc="formatAmount(balance.remaining)"/> MAD</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" id="cmi_refund_full" value="full"
+                       t-model="state.mode"/>
+                <label class="form-check-label" for="cmi_refund_full" t-esc="fullLabel"/>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" id="cmi_refund_partial" value="partial"
+                       t-model="state.mode"/>
+                <label class="form-check-label" for="cmi_refund_partial">Partial amount</label>
+            </div>
+            <div t-if="state.mode == 'partial'" class="mb-2">
+                <label class="form-label small" for="cmi_refund_amount">Amount to refund (MAD)</label>
+                <input type="text" inputmode="decimal" class="form-control" id="cmi_refund_amount"
+                       t-model="state.amount" placeholder="0.00"/>
+            </div>
+            <p t-if="orderEquivalent" class="small text-muted mb-2" t-esc="orderEquivalent"/>
+            <label class="form-label small" for="cmi_refund_reason">Reason (optional)</label>
+            <textarea class="form-control" id="cmi_refund_reason" rows="2" maxlength="255" t-model="state.reason"/>
+            <div t-if="state.error" class="text-danger small mt-2" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-warning" t-att-disabled="state.busy" t-on-click="confirm">
+                    Confirm refund (cannot be undone)
+                </button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

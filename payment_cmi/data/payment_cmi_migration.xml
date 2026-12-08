@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Run on every install and update: brings providers of earlier versions up to date. -->
+    <function model="payment.provider" name="_cmi_migrate_settings"/>
+
+</odoo>

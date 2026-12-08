@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">CMI Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'cmi'" name="cmi_credentials" colspan="2">
+                    <group string="Payment page">
+                        <field name="cmi_merchant_id" required="code == 'cmi' and state != 'disabled'"/>
+                        <field name="cmi_merchant_key" required="code == 'cmi' and state != 'disabled'" password="True"/>
+                        <field name="cmi_url_gateway" required="code == 'cmi' and state != 'disabled'"
+                               placeholder="https://testpayment.cmi.co.ma/fim/est3Dgate"/>
+                    </group>
+                    <group string="API management">
+                        <field name="cmi_kit_type" widget="radio"/>
+                        <field name="cmi_api_url" invisible="cmi_kit_type != 'complete'"
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"
+                               placeholder="https://testpayment.cmi.co.ma/fim/api"/>
+                        <field name="cmi_api_username" invisible="cmi_kit_type != 'complete'"
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"/>
+                        <field name="cmi_api_password" invisible="cmi_kit_type != 'complete'" password="True"
+                               required="code == 'cmi' and cmi_kit_type == 'complete' and state != 'disabled'"/>
+                    </group>
+                </group>
+            </group>
+            <field name="capture_manually" position="after">
+                <div colspan="2" class="text-muted small" invisible="code != 'cmi'">
+                    Checked: CMI only pre-authorizes the card; you confirm (capture) or void each payment
+                    from the sales order (Complete Kit) or in the CMI back office.
+                    Unchecked: payments are captured as soon as CMI approves them.
+                </div>
+                <field name="cmi_invoice_after_capture" invisible="code != 'cmi'"/>
+                <field name="cmi_after_capture" widget="radio" invisible="code != 'cmi'"
+                       required="code == 'cmi'"/>
+            </field>
+            <group name="payment_followup" position="before">
+                <group string="CMI" name="cmi_config" invisible="code != 'cmi'">
+                    <field name="cmi_lang"/>
+                    <field name="cmi_auto_redirect"/>
+                    <field name="cmi_oid_prefix"/>
+                    <field name="cmi_oid_example" string="Order ID sent to CMI" class="text-muted"/>
+                </group>
+                <group string="Currencies" name="cmi_currencies" invisible="code != 'cmi'">
+                    <div colspan="2" class="text-muted small">
+                        CMI always charges in Moroccan dirham (MAD). Orders in another currency are
+                        converted with Odoo's currency rates (MAD and the currency must both be active
+                        with a rate). A rate entered below takes precedence for its currency. Without
+                        any rate, CMI is not offered for that currency.
+                    </div>
+                    <field name="cmi_rate_ids" nolabel="1" colspan="2">
+                        <tree editable="bottom">
+                            <field name="currency_id" options="{'no_create': True}"/>
+                            <field name="rate" string="1 MAD ="/>
+                            <field name="mad_per_unit"/>
+                        </tree>
+                    </field>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>
