@@ -132,6 +132,23 @@ class PaymentProvider(models.Model):
 
     #=== CONSTRAINT METHODS ===#
 
+    @api.constrains('capture_manually')
+    def _check_manual_capture_supported_by_payment_methods(self):
+        """ Override of `payment`: Odoo 19 refuses manual capture while card brands (Visa,
+        Mastercard, Maestro) are enabled, although a brand follows its Card method, which supports
+        it. Odoo 20 leaves brands out of this check: so does CMI here. """
+        for provider in self:
+            if provider.code != 'cmi':
+                super(PaymentProvider, provider)._check_manual_capture_supported_by_payment_methods()
+                continue
+            incompatible = provider.capture_manually and provider.payment_method_ids.filtered(
+                lambda method: method.active and not method.primary_payment_method_id
+                and method.support_manual_capture == 'none')
+            if incompatible:
+                raise ValidationError(_(
+                    "The following payment methods must be disabled in order to enable manual"
+                    " capture: %s", ", ".join(incompatible.mapped('name'))))
+
     @api.constrains('cmi_merchant_key')
     def _check_cmi_store_key(self):
         for provider in self.sudo().filtered(lambda p: p.code == 'cmi'):

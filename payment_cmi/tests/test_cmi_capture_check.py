@@ -70,7 +70,7 @@ class TestCmiCaptureCheck(CmiCommon):
         tx = self._sent()
         self._paid_on_cmi(tx)
         # Only the customer's return arrives: CMI only pre-authorized the payment, Odoo shows the same.
-        tx._handle_notification_data('cmi', self._callback_data(tx))
+        self._browser_return(self._callback_data(tx))
         self.assertEqual((tx.state, tx.cmi_payment_state), ('authorized', 'pre_confirmation_required'))
         self.assertFalse(tx._cmi_capture_check_applies())
         tx._cmi_check_pending()

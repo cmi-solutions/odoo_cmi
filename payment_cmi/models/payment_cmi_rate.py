@@ -20,9 +20,10 @@ class PaymentCmiRate(models.Model):
              "(e.g. 10.8) would charge far too little: check the amount on CMI's page during your test.")
     mad_per_unit = fields.Float(string="MAD per unit", digits=(12, 4), compute='_compute_mad_per_unit')
 
-    _sql_constraints = [
-        ('provider_currency_uniq', 'unique(provider_id, currency_id)', "Only one CMI rate per currency."),
-    ]
+    _provider_currency_uniq = models.Constraint(
+        'unique(provider_id, currency_id)',
+        "Only one CMI rate per currency.",
+    )
 
     @api.depends('rate')
     def _compute_mad_per_unit(self):

@@ -28,7 +28,7 @@ class TestCmiAfterCapture(CmiCommon, AccountPaymentCommon):
     def _paid_order(self, after_capture, manual=False):
         """ An order of 150 MAD paid with CMI (captured, or pre-authorized if `manual`). """
         self.cmi.write({'cmi_after_capture': after_capture, 'capture_manually': manual})
-        order = self.env['sale.order'].create({
+        order = self.env['sale.order'].sudo().create({
             'partner_id': self.partner.id, 'pricelist_id': self.pricelist_mad.id,
             'order_line': [Command.create({'product_id': self.product.id, 'product_uom_qty': 1})],
         })

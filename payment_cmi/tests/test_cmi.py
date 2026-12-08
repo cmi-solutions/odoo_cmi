@@ -51,7 +51,7 @@ class TestCmi(CmiCommon):
         self.assertEqual((tx.cmi_amount_mad, tx.cmi_mad_rate), (1000.0, 10.0))
 
     def test_no_exchange_rate_refuses_the_payment(self):
-        currency = self._prepare_currency('JPY')
+        currency = self._enable_currency('JPY')
         self.env['res.currency.rate'].search([('currency_id', '=', currency.id)]).unlink()
         tx = self._create_transaction('redirect', currency_id=currency.id)
         with self.assertRaises(ValidationError):
@@ -85,7 +85,7 @@ class TestCmi(CmiCommon):
     def test_browser_return_never_captures(self):
         self.cmi.capture_manually = False
         tx = self._create_sent_transaction()
-        tx._handle_notification_data('cmi', self._callback_data(tx))
+        self._browser_return(self._callback_data(tx))
         self.assertEqual(tx.state, 'authorized', "Only CMI's server callback answer makes CMI capture.")
 
     def test_decline_then_late_messages(self):
@@ -107,7 +107,7 @@ class TestCmi(CmiCommon):
         tx = self._create_sent_transaction()
         data = dict(self._callback_data(tx), HASH='forged')
         with self.assertRaises(ValidationError):
-            self.env['payment.transaction']._get_tx_from_notification_data('cmi', data)
+            self.env['payment.transaction']._cmi_tx_from_message(data)
 
     #=== Merchant actions ===#
 

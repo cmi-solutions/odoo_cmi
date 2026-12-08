@@ -93,7 +93,7 @@ class CmiCommon(PaymentCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.currency_mad = cls._prepare_currency('MAD')
+        cls.currency_mad = cls._enable_currency('MAD')
         cls.cmi = cls._prepare_provider('cmi', update_values={
             'cmi_merchant_id': '600000001',
             'cmi_merchant_key': STORE_KEY,
@@ -139,6 +139,12 @@ class CmiCommon(PaymentCommon):
         data.update(overrides)
         data['HASH'] = protocol.callback_hash(data, STORE_KEY)
         return data
+
+    def _browser_return(self, data):
+        """ The customer's browser brings CMI's signed result back to the shop. """
+        tx = self.env['payment.transaction']._cmi_tx_from_message(data)
+        tx._cmi_process_message(data, is_server_callback=False)
+        return tx
 
     def _preauthorize(self, tx):
         """ The customer paid: CMI holds a pre-authorization and Odoo received the callback. """

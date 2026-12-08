@@ -1,6 +1,6 @@
-# Test bench of the Odoo 18 module: Odoo 18 (http://localhost:8132) with a mock of CMI
-# (payment page + XML API, http://localhost:8133). See tests/e2e/README.md.
-name: cmi-odoo18-e2e
+# Test bench of the Odoo 19 module: Odoo 19 (http://localhost:8134) with a mock of CMI
+# (payment page + XML API, http://localhost:8135). See tests/e2e/README.md.
+name: cmi-odoo19-e2e
 
 services:
   db:
@@ -15,31 +15,29 @@ services:
       retries: 30
 
   odoo:
-    image: odoo:18.0
+    image: odoo:19.0
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "8132:8069"
+      - "8134:8069"
     volumes:
       - ../../payment_cmi:/mnt/extra-addons/payment_cmi:ro
-      # Version 1.x of the module, for the upgrade test (optional).
-      - ${CMI_V1_ADDONS:-./v1}:/mnt/v1-addons:ro
       - ./:/e2e:ro
       - odoo-data:/var/lib/odoo
     environment:
       HOST: db
       USER: odoo
       PASSWORD: odoo
-    command: ["odoo", "--db-filter=^${ODOO_DB:-odoo18}$$", "--without-demo=all"]
+    command: ["odoo", "--db-filter=^${ODOO_DB:-odoo19}$$", "--without-demo"]
 
   # Mock of CMI: payment page (/fim/est3Dgate) and XML API (/fim/api).
   cmi-mock:
-    image: odoo:18.0
+    image: odoo:19.0
     entrypoint: ["python3", "-u", "/mock/app/server.py"]
     working_dir: /mock
     ports:
-      - "8133:8000"
+      - "8135:8000"
     volumes:
       - ./mock:/mock/app:ro
       - ../../payment_cmi/lib:/mock/cmilib:ro
@@ -50,7 +48,7 @@ services:
       CMI_API_USER: apiuser
       CMI_API_PASSWORD: apipass
       # The shop as seen from inside the network (callbacks).
-      SHOP_HOSTS: "localhost:8132=odoo:8069"
+      SHOP_HOSTS: "localhost:8134=odoo:8069"
 
 volumes:
   odoo-data:

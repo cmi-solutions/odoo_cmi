@@ -1,14 +1,15 @@
 #!/bin/sh
-# Upgrade test: install version 1.x in a fresh database, add 1.x data, upgrade to this version
-# and check what was carried over. Needs the 1.x module in tests/e2e/v1/payment_cmi (or
-# CMI_V1_ADDONS pointing at its parent folder).
+# Upgrade test. There is no version 1.x for this Odoo version: a shop arrives with an Odoo 18
+# database upgraded by Odoo's upgrade service, holding 1.x's settings and payments. The test
+# installs this version in a separate database, puts it in that state (upgrade_prepare.py),
+# updates the module and checks what was carried over (upgrade_check.py).
 set -e
 cd "$(dirname "$0")"
 export MSYS_NO_PATHCONV=1
-V1="--addons-path=/mnt/v1-addons,/usr/lib/python3/dist-packages/odoo/addons"
-docker compose exec -T db dropdb -U odoo --if-exists odoo18v1
-docker compose run --rm -T odoo odoo -d odoo18v1 -i payment_cmi $V1 --stop-after-init --without-demo=all > upgrade-install.log 2>&1
-docker compose run --rm -T odoo odoo $V1 shell -d odoo18v1 --no-http < upgrade_prepare.py 2>&1 | grep -E "v1 methods|Error"
-docker compose run --rm -T odoo odoo -d odoo18v1 -u payment_cmi --stop-after-init > upgrade-update.log 2>&1
+DB=odoo19v1
+docker compose exec -T db dropdb -U odoo --if-exists --force $DB
+docker compose run --rm -T odoo odoo -d $DB -i payment_cmi --stop-after-init --without-demo > upgrade-install.log 2>&1
+docker compose run --rm -T odoo odoo shell -d $DB --no-http < upgrade_prepare.py 2>&1 | grep -E "v1 methods|Error"
+docker compose run --rm -T odoo odoo -d $DB -u payment_cmi --stop-after-init > upgrade-update.log 2>&1
 grep -E "ERROR|Traceback" upgrade-update.log && exit 1
-docker compose run --rm -T odoo odoo shell -d odoo18v1 --no-http < upgrade_check.py 2>&1 | grep -E "ok |FAIL|checks|Error"
+docker compose run --rm -T odoo odoo shell -d $DB --no-http < upgrade_check.py 2>&1 | grep -E "ok |FAIL|checks|Error"

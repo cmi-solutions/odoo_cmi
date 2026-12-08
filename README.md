@@ -12,10 +12,10 @@ There is one package per Odoo version. Download the one matching your Odoo from 
 | --- | --- | --- | --- |
 | 17.0 | [`version_17`](https://github.com/cmi-solutions/odoo_cmi/tree/version_17) | `v2.0.0-odoo17` | `cmi_odoo_v2.0.0-odoo17.zip` |
 | 18.0 | [`version_18`](https://github.com/cmi-solutions/odoo_cmi/tree/version_18) | `v2.0.0-odoo18` | `cmi_odoo_v2.0.0-odoo18.zip` |
-| 19.0 | `version_19` (coming) | | |
-| 20.0 | `version_20` (coming) | | |
+| 19.0 | [`version_19`](https://github.com/cmi-solutions/odoo_cmi/tree/version_19) | `v2.0.0-odoo19` | `cmi_odoo_v2.0.0-odoo19.zip` |
+| 20.0 | [`version_20`](https://github.com/cmi-solutions/odoo_cmi/tree/version_20) | `v2.0.0-odoo20` | `cmi_odoo_v2.0.0-odoo20.zip` |
 
-This branch is the **Odoo 18.0** module, tested on Odoo 18.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 18.0 Enterprise.
+This branch is the **Odoo 19.0** module, tested on Odoo 19.0 Community with PostgreSQL 16. It uses no Enterprise-only feature, but it has not been tested on Odoo 19.0 Enterprise.
 
 ## Features
 
@@ -39,7 +39,7 @@ This branch is the **Odoo 18.0** module, tested on Odoo 18.0 Community with Post
 
 ## Installation
 
-1. Download `cmi_odoo_v2.0.0-odoo18.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
+1. Download `cmi_odoo_v2.0.0-odoo19.zip` from the [releases](https://github.com/cmi-solutions/odoo_cmi/releases) (not GitHub's "Source code" archives).
 2. Unzip it in one of your Odoo's addons folders (`--addons-path`). You get a `payment_cmi` folder.
 3. Restart Odoo, then in **Apps** click **Update Apps List**, search for **CMI** and click **Activate** (or **Upgrade** if version 1.x is installed).
 
@@ -122,7 +122,7 @@ With the Complete Kit, the scheduled action **CMI: check pending payments** (eve
 
 ## Update from version 1.x
 
-Updating keeps your credentials and your payments:
+Version 1.x was not published for Odoo 19: this applies to a database upgraded from Odoo 18 (with 1.x) by Odoo's upgrade service. Put this version in the addons folder in place of 1.x, then update the module. Updating keeps your credentials and your payments:
 
 - **Automatic confirmation mode** becomes Odoo's **Capture Amount Manually** (unchecked automatic confirmation = manual capture). Version 1.x ignored this setting and always captured: check it after the update.
 - An **Order Identifier Prefix** is generated. Orders and payments started with 1.x keep their number and OrderId (the Odoo reference) and are still found; only new orders get the prefix.
@@ -161,6 +161,6 @@ Contact CMI's e-commerce support for your credentials and test cards. Report a p
 
 - `payment_cmi/lib/`: the CMI protocol (signature, XML API, status rules), without Odoo. `python tests/unit/test_lib.py` runs its tests, including signatures computed by CMI's PHP code (`tests/unit/fixtures/php_parity.json`).
 - `payment_cmi/tests/`: Odoo tests with a fake CMI API (`odoo -d <db> -i payment_cmi --test-tags /payment_cmi --stop-after-init`). Run them on a **new, empty database**: Odoo's accounting test base, used by `test_cmi_after_capture.py`, fails on a database that already has journal entries.
-- `tests/e2e/`: a test bench with Odoo 18 and a mock of CMI, see its [README](tests/e2e/README.md).
+- `tests/e2e/`: a test bench with Odoo 19 and a mock of CMI, see its [README](tests/e2e/README.md).
 - `payment_cmi/NOTICE`: the license of the code taken from the cmi-python SDK (MIT).
 - Translations: `tests/e2e/export_pot.sh` regenerates `payment_cmi/i18n/payment_cmi.pot`; update `fr.po` from it.

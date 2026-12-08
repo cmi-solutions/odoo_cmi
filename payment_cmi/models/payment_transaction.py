@@ -115,13 +115,6 @@ class PaymentTransaction(models.Model):
 
     #=== BUSINESS METHODS - PAYMENT FLOW ===#
 
-    def _get_specific_secret_keys(self):
-        """ Override of `payment`: never log the signature. """
-        keys = super()._get_specific_secret_keys()
-        if self.provider_code != 'cmi':
-            return keys
-        return {*keys, 'hash'}
-
     def _get_specific_rendering_values(self, processing_values):
         """ Override of `payment` to return the signed form posted to CMI's payment page.
 
@@ -260,14 +253,14 @@ class PaymentTransaction(models.Model):
             tx = self.search(domain + [('reference', '=', oid), ('cmi_oid', '=', False)], limit=1)
         return tx
 
-    def _get_tx_from_notification_data(self, provider_code, notification_data):
-        """ Override of `payment` to find the transaction of a signed CMI message.
+    @api.model
+    def _cmi_tx_from_message(self, notification_data):
+        """ The payment of a signed CMI message (server callback or customer return). CMI's
+        answer must be decided while CMI waits, so the module processes it at once rather than
+        through Odoo's payment data processing.
 
         :raise ValidationError: unknown OrderId or invalid signature.
         """
-        tx = super()._get_tx_from_notification_data(provider_code, notification_data)
-        if provider_code != 'cmi' or len(tx) == 1:
-            return tx
         oid = notification_data.get('oid') or notification_data.get('ReturnOid')
         tx = self._cmi_find_by_oid(oid)
         if not tx:
@@ -276,14 +269,6 @@ class PaymentTransaction(models.Model):
             _logger.warning("CMI message for OrderId %s refused: invalid signature.", oid)
             raise ValidationError("CMI: " + _("Invalid signature."))
         return tx
-
-    def _process_notification_data(self, notification_data):
-        """ Override of `payment` to process a CMI customer return (see `_cmi_process_message`
-        for the server callback). """
-        super()._process_notification_data(notification_data)
-        if self.provider_code != 'cmi':
-            return
-        self._cmi_process_message(notification_data, is_server_callback=False)
 
     def _cmi_process_message(self, data, is_server_callback):
         """ Apply a signed CMI callback (server) or customer return (browser) to the payment.
@@ -362,13 +347,13 @@ class PaymentTransaction(models.Model):
                             "has only pre-authorized it: capture it in the CMI back office.")
             else:
                 message = _("CMI pre-authorization received: confirm it to capture the payment.")
-            self._set_authorized(message, extra_allowed_states=('error',))
+            self._set_authorized(state_message=message, extra_allowed_states=('error',))
             return 'APPROVED'
         self._cmi_set_state(cmi_state.CONFIRMED, kept)
         # Recorded as captured when answering ACTION=POSTAUTH, but CMI only captures if that
         # answer reaches it: verified a few minutes later (Complete Kit).
         self.cmi_trans_stat = False
-        self._set_done(_("CMI payment confirmed and captured."))
+        self._set_done(state_message=_("CMI payment confirmed and captured."))
         self._cmi_schedule_capture_check()
         return 'ACTION=POSTAUTH'
 
@@ -631,7 +616,7 @@ class PaymentTransaction(models.Model):
         self.write({'cmi_trans_stat': 'C', 'cmi_next_check': False})
         self._cmi_log(message)
         if self.state != 'done':
-            self._set_done(message)
+            self._set_done(state_message=message)
             self._cmi_finalize_now()
         else:
             self._cmi_on_capture_verified()
@@ -753,7 +738,7 @@ class PaymentTransaction(models.Model):
             'cmi_payment_state': cmi_state.REFUNDED,
             'provider_reference': trans_id or False,
         })
-        refund_tx._set_done(
+        refund_tx._set_done(state_message=
             _("Refund made in the CMI back office (%s MAD).", protocol.format_amount(split['mad']))
             if from_back_office else
             _("Refund through the CMI API (%(amount)s MAD). %(reason)s",
@@ -888,7 +873,7 @@ class PaymentTransaction(models.Model):
                 except CmiActionError:
                     history = []
             if self.state != 'done':
-                self._set_done(_("Check CMI: the payment was captured on CMI."))
+                self._set_done(state_message=_("Check CMI: the payment was captured on CMI."))
             self._cmi_record_back_office_refunds(history)
             totals = guard.history_totals(history)
             balance = self._cmi_refund_balance()
@@ -915,7 +900,7 @@ class PaymentTransaction(models.Model):
             self._cmi_set_state(cmi_state.PRE_CONFIRMATION_REQUIRED, kept)
             self.cmi_next_check = False
             if self.state in ('draft', 'pending', 'error'):
-                self._set_authorized(_(
+                self._set_authorized(state_message=_(
                     "Check CMI: pre-authorization verified on CMI (AuthCode %(auth)s, TransId %(transid)s). "
                     "Confirm it to capture the payment.", auth=auth_code or _("N/A"), transid=trans_id),
                     extra_allowed_states=('error',))
@@ -932,7 +917,7 @@ class PaymentTransaction(models.Model):
                 self._cmi_set_state(cmi_state.CONFIRMED, kept)
             self.cmi_next_check = False
             if self.state != 'done':
-                self._set_done(_("Check CMI: payment captured on CMI (%(label)s, TransId %(transid)s).", label=label, transid=trans_id))
+                self._set_done(state_message=_("Check CMI: payment captured on CMI (%(label)s, TransId %(transid)s).", label=label, transid=trans_id))
                 self._cmi_finalize_now()
             else:
                 self._cmi_log(_("Check CMI: payment confirmed as captured on CMI (%(label)s, TransId %(transid)s).", label=label, transid=trans_id))
@@ -1201,36 +1186,36 @@ class PaymentTransaction(models.Model):
 
     #=== ODOO'S OWN BUTTONS ===#
 
-    def _send_capture_request(self, amount_to_capture=None):
+    def _capture(self, amount_to_capture=None):
         """ Override of `payment`: Odoo's Capture button confirms the pre-authorization on CMI,
         with the same checks as the CMI actions. """
         if self.provider_code != 'cmi':
-            return super()._send_capture_request(amount_to_capture=amount_to_capture)
+            return super()._capture(amount_to_capture=amount_to_capture)
         self.ensure_one()
         self._ensure_provider_is_not_disabled()
         try:
             self._cmi_confirm()
         except CmiActionError as error:
             raise UserError(str(error)) from None
-        return self.env['payment.transaction']
+        return self
 
-    def _send_void_request(self, amount_to_void=None):
+    def _void(self, amount_to_void=None):
         """ Override of `payment`: Odoo's Void button voids the pre-authorization on CMI. """
         if self.provider_code != 'cmi':
-            return super()._send_void_request(amount_to_void=amount_to_void)
+            return super()._void(amount_to_void=amount_to_void)
         self.ensure_one()
         self._ensure_provider_is_not_disabled()
         try:
             self._cmi_void()
         except CmiActionError as error:
             raise UserError(str(error)) from None
-        return self.env['payment.transaction']
+        return self
 
-    def _send_refund_request(self, amount_to_refund=None):
+    def _refund(self, amount_to_refund=None):
         """ Override of `payment`: Odoo's Refund button refunds on CMI. The amount is in the
         payment's currency; CMI is sent the matching MAD amount at the rate of the payment. """
         if self.provider_code != 'cmi':
-            return super()._send_refund_request(amount_to_refund=amount_to_refund)
+            return super()._refund(amount_to_refund=amount_to_refund)
         self.ensure_one()
         self._ensure_provider_is_not_disabled()
         try:

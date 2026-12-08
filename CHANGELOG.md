@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (Odoo 18)
+## 2.0.0 (Odoo 19)
 
 A major update. Some things now work differently, so please read **Before you update** and **Changes to how the module works** before installing it.
 

@@ -85,14 +85,14 @@ class TestCmiHardening(CmiCommon):
     #=== API ===#
 
     def test_customer_data_not_logged(self):
-        """ Odoo logs the rendering values of every payment: the customer's data and the cancel
-        link's token must not be in them. """
+        """ Nothing logged while a payment is sent to CMI holds the customer's data or the cancel
+        link's token (Odoo 18 logged the whole form). """
         self.partner.write({'email': 'secret.customer@example.com', 'street': '7 Rue Secrete'})
         tx = self._create_transaction('redirect')
-        with self.assertLogs('odoo.addons.payment.models.payment_transaction', 'INFO') as logs:
+        with self.assertLogs('odoo', 'DEBUG') as logs:
             processing_values = tx._get_processing_values()
         output = '\n'.join(logs.output)
-        self.assertIn('<CMI form fields: clientid,', output)
+        self.assertIn('sent to CMI as OrderId', output)
         for secret in ('secret.customer@example.com', 'Rue Secrete', '+212', 'access_token=', tx._cmi_cancel_token()):
             self.assertNotIn(secret, output)
         # The page itself still posts every field to CMI.

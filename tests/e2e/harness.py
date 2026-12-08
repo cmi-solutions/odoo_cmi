@@ -19,8 +19,8 @@ import requests
 
 ODOO = 'http://odoo:8069'
 MOCK = 'http://cmi-mock:8000'
-DB = 'odoo18'
-INTERNAL = {'localhost:8132': 'odoo:8069', 'localhost:8133': 'cmi-mock:8000'}
+DB = 'odoo19'
+INTERNAL = {'localhost:8134': 'odoo:8069', 'localhost:8135': 'cmi-mock:8000'}
 
 
 def internal(url):
@@ -222,7 +222,7 @@ def s_manual_flow():
     check(customer.return_status in (302, 303) and customer.return_location.endswith('/payment/status'),
           'browser return redirects to /payment/status', (customer.return_status, customer.return_location))
     check(tx['state'] == 'authorized' and tx['cmi_payment_state'] == 'pre_confirmation_required', 'payment pre-authorized', tx)
-    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD18'), 'OrderId = prefix + reference', tx['cmi_oid'])
+    check(tx['cmi_oid'] == customer.oid and tx['cmi_oid'].startswith('OD19'), 'OrderId = prefix + reference', tx['cmi_oid'])
     check(order_state(order_id)['name'] == tx['cmi_oid'], 'the order is known by its OrderId', order_state(order_id)['name'])
     check(abs(tx['cmi_amount_mad'] - 300.0) < 0.001 and customer.request_fields['amount'] == '300.00', 'MAD amount sent', tx['cmi_amount_mad'])
     check('amountCur' not in customer.request_fields, 'no amountCur for an order in MAD')

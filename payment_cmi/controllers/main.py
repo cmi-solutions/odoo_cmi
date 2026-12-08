@@ -27,7 +27,7 @@ class CmiController(http.Controller):
         oid = log_safe(data.get('oid') or data.get('ReturnOid'))
         _logger.info("CMI server callback received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
         try:
-            tx_sudo = request.env['payment.transaction'].sudo()._get_tx_from_notification_data('cmi', data)
+            tx_sudo = request.env['payment.transaction'].sudo()._cmi_tx_from_message(data)
             answer = tx_sudo._cmi_process_message(data, is_server_callback=True)
         except ValidationError as error:
             request.env.cr.rollback()
@@ -55,7 +55,8 @@ class CmiController(http.Controller):
             oid = log_safe(data.get('oid') or data.get('ReturnOid'))
             _logger.info("CMI browser return received: OrderId %s, ProcReturnCode %s.", oid, log_safe(data.get('ProcReturnCode')))
             try:
-                request.env['payment.transaction'].sudo()._handle_notification_data('cmi', data)
+                tx_sudo = request.env['payment.transaction'].sudo()._cmi_tx_from_message(data)
+                tx_sudo._cmi_process_message(data, is_server_callback=False)
             except ValidationError as error:
                 request.env.cr.rollback()
                 _logger.warning("CMI browser return refused (OrderId %s): %s", oid, log_safe(error, 300))

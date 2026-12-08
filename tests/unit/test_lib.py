@@ -113,7 +113,7 @@ class TestCleanedValues(unittest.TestCase):
         self.assertEqual(guard.to_minor_units(1082.89), 108289)
 
     def test_log_safe(self):
-        self.assertEqual(protocol.log_safe('OD18-S00042'), 'OD18-S00042')
+        self.assertEqual(protocol.log_safe('OD19-S00042'), 'OD19-S00042')
         self.assertEqual(protocol.log_safe('X\n2026-12-08 INFO forged\r\x1b'), 'X?2026-12-08 INFO forged??')
         self.assertEqual(protocol.log_safe('A' * 70), 'A' * 64 + '...')
         self.assertEqual(protocol.log_safe(None), '')

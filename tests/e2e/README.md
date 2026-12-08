@@ -1,11 +1,11 @@
 # Test bench
 
-An Odoo 18 shop and a mock of CMI, to test the module end to end without CMI credentials:
+An Odoo 19 shop and a mock of CMI, to test the module end to end without CMI credentials:
 
 | Service | Address | |
 | --- | --- | --- |
-| `odoo` | http://localhost:8132 (database `odoo18`) | Odoo 18.0 with the Website shop, Inventory (`sale_stock`) and this module (`payment_cmi/`, mounted read-only) |
-| `cmi-mock` | http://localhost:8133/fim/est3Dgate | mock payment page (Approve / Decline / Cancel) and XML API (`/fim/api`) |
+| `odoo` | http://localhost:8134 (database `odoo19`) | Odoo 19.0 with the Website shop, Inventory (`sale_stock`) and this module (`payment_cmi/`, mounted read-only) |
+| `cmi-mock` | http://localhost:8135/fim/est3Dgate | mock payment page (Approve / Decline / Cancel) and XML API (`/fim/api`) |
 | `db` | | PostgreSQL 16 |
 
 Admin login: `admin` / `admin` (test values of this bench only).
@@ -19,15 +19,15 @@ cd tests/e2e
 ./install.sh                     # fresh database: installs Odoo, the shop and the module, then configure.py
 docker compose run --rm -T --entrypoint python3 odoo /e2e/harness.py              # every scenario
 docker compose run --rm -T --entrypoint python3 odoo /e2e/harness.py manual_flow  # some scenarios
-docker compose run --rm -T odoo odoo -d odoo18 -u payment_cmi --test-tags /payment_cmi --stop-after-init   # Odoo tests
-./upgrade.sh                     # upgrade test from 1.x (needs the 1.x module in v1/payment_cmi)
+docker compose run --rm -T odoo odoo -d odoo19 -u payment_cmi --test-tags /payment_cmi --stop-after-init   # Odoo tests
+./upgrade.sh                     # upgrade test: a database upgraded from Odoo 18 with 1.x
 ./export_pot.sh                  # regenerate payment_cmi/i18n/payment_cmi.pot
 docker compose down -v           # remove everything
 ```
 
 On Windows (Git Bash), set `MSYS_NO_PATHCONV=1` for the `docker compose run` commands. Restart `odoo` (`docker compose restart odoo`) after changing Python files or assets.
 
-`configure.py` sets the shop up against the mock: `web.base.url` frozen at http://localhost:8132, MAD company currency with EUR (1 MAD = 0.0926 EUR) and an EUR pricelist, the CMI provider in Test Mode with the Complete Kit and the prefix `OD18`, the product **CMI-BENCH** (150 MAD) and the customer Mohamed Alami.
+`configure.py` sets the shop up against the mock: `web.base.url` frozen at http://localhost:8134, MAD company currency with EUR (1 MAD = 0.0926 EUR) and an EUR pricelist, the CMI provider in Test Mode with the Complete Kit and the prefix `OD19`, the product **CMI-BENCH** (150 MAD) and the customer Mohamed Alami.
 
 ## Scenarios (`harness.py`)
 
@@ -51,4 +51,4 @@ The customer side goes through Odoo's real routes (portal payment, CMI's page, c
 | `standard_kit` | Standard Kit: no CMI Actions column, actions refused without the API |
 | `after_capture` | "After a Captured Payment": three choices with Inventory; confirm only (no invoice); a pre-authorized order is Nothing to Invoice, To Invoice once confirmed; invoice (one invoice, paid by the CMI payment, delivery left to do); in manual capture, invoiced only by Confirm; deliver (the delivery waits for the capture check, then invoice paid, delivery validated, noted on the order); a stocked product out of stock: delivery left to the merchant with a note (never negative stock) |
 
-`upgrade.sh` installs version 1.x in a separate database (`odoo18v1`), adds 1.x payments and settings (`upgrade_prepare.py`), updates to this version and checks what was carried over (`upgrade_check.py`): credentials, "Automatic confirmation mode" turned into manual capture, a prefix generated, card methods only, 1.x payments still found by their reference.
+`upgrade.sh`: there is no version 1.x for this Odoo version; a shop comes with its Odoo 18 database upgraded by Odoo's upgrade service, with 1.x's settings and payments. The test installs this version in a separate database (`odoo19v1`), puts it in that state (`upgrade_prepare.py`: the 1.x "Automatic confirmation mode" column, no prefix, unrelated payment methods, 1.x's redirect form, a payment sent by 1.x), updates the module and checks what was carried over (`upgrade_check.py`): credentials, "Automatic confirmation mode" turned into manual capture, a prefix generated, card methods only, 1.x payments still found by their reference.
