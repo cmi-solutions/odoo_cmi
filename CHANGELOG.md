@@ -13,6 +13,7 @@ A major update. Some things now work differently, so please read **Before you up
 
 ### New
 
+- **CMI and card logos at checkout** (as in the WooCommerce plugin): VISA, Maestro, MasterCard and CMI on the CMI payment option.
 - **Manage payments from Odoo** (Complete Kit): confirm, void, refund (full or partial) and check a payment's status at CMI, from the **CMI Actions** column of the sales orders, the order's **CMI Payment** section, or Odoo's own **Capture**, **Void** and **Refund** buttons.
 - **Manual capture:** with **Capture Amount Manually**, payments are only pre-authorized, and you confirm them later.
 - **After a Captured Payment** setting: confirm the order, confirm and invoice (invoice paid by the CMI payment), or confirm, invoice and deliver (with the Inventory app).
