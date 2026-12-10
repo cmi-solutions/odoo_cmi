@@ -10,4 +10,26 @@
         </form>
     </template>
 
+    <!-- Checkout: the CMI option shows the same logos as the WooCommerce plugin (VISA, Maestro,
+         MasterCard, CMI) instead of Odoo's card logos, whatever card brands are enabled in Odoo. -->
+    <template id="checkout_logos" name="CMI Checkout Logos">
+        <t t-foreach="[('visacard', 'VISA'), ('maestrocard', 'Maestro'), ('mastercard', 'MasterCard'), ('cmicard', 'CMI')]"
+           t-as="cmi_logo">
+            <span class="o_cmi_checkout_logo position-relative d-block rounded overflow-hidden z-1 shadow-sm"
+                  t-att-title="cmi_logo[1]" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-delay="0">
+                <img t-attf-src="/payment_cmi/static/src/img/{{cmi_logo[0]}}.png" t-att-alt="cmi_logo[1]"
+                     class="d-block" style="height: 30px; width: auto;" loading="lazy"/>
+            </span>
+        </t>
+    </template>
+
+    <template id="payment_method_form" inherit_id="payment.method_form">
+        <xpath expr="//t[@t-set='pms_to_display_sudo']" position="after">
+            <t t-set="pms_to_display_sudo" t-value="pm_sudo.browse() if provider_sudo.code == 'cmi' else pms_to_display_sudo"/>
+        </xpath>
+        <xpath expr="//t[@t-as='pm_to_display_sudo']" position="after">
+            <t t-if="provider_sudo.code == 'cmi'" t-call="payment_cmi.checkout_logos"/>
+        </xpath>
+    </template>
+
 </odoo>

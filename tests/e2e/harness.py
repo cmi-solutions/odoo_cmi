@@ -688,10 +688,26 @@ def s_after_capture():
         provider(cmi_after_capture='confirm', capture_manually=True)
 
 
+def s_checkout_logos():
+    """ Checkout: the CMI option shows VISA, Maestro, MasterCard and CMI, as the WooCommerce plugin. """
+    order_id, token = new_order()
+    rpc('sale.order', 'write', [order_id], {'require_signature': False})  # the payment options at once
+    page = requests.get('%s/my/orders/%s?access_token=%s' % (ODOO, order_id, token), timeout=60).text
+    start = page.find('data-provider-code="cmi"')
+    end = page.find('name="o_payment_radio"', start + 1)
+    option = page[start:end if end > 0 else len(page)]
+    logos = re.findall(r'src="(/payment_cmi/static/src/img/[a-z]+\.png)"', option)
+    expected = ['/payment_cmi/static/src/img/%s.png' % name for name in ('visacard', 'maestrocard', 'mastercard', 'cmicard')]
+    check(start > 0 and logos == expected, 'checkout: VISA, Maestro, MasterCard and CMI logos on the CMI option', logos)
+    check('/web/image/payment.method/' not in option, "checkout: no Odoo card logo on the CMI option")
+    statuses = [requests.get(ODOO + logo, timeout=60).status_code for logo in logos]
+    check(statuses == [200] * 4, 'checkout: the logos load', statuses)
+
+
 SCENARIOS = [
     s_manual_flow, s_automatic_flow, s_decline_then_retry, s_lost_callback, s_replay, s_pending_checks, s_customer_cancel,
     s_void, s_back_office_state, s_collision, s_security, s_currency, s_api_down, s_standard_kit,
-    s_after_capture,
+    s_after_capture, s_checkout_logos,
 ]
 
 if __name__ == '__main__':
