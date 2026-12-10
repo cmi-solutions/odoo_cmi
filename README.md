@@ -20,6 +20,7 @@ This branch is the **Odoo 19.0** module, tested on Odoo 19.0 Community with Post
 ## Features
 
 - **Secure hosted payment:** customers enter their card details on CMI's 3-D Secure page, never on your shop. Works with the website shop, the customer portal and payment links.
+- **CMI and card logos at checkout:** like the WooCommerce plugin, the CMI payment option shows the VISA, Maestro, MasterCard and CMI logos, whatever card brands are enabled in Odoo.
 - **Test and production platforms:** Odoo's **Test Mode** / **Enabled** state, each with CMI's matching addresses.
 - **Automatic or manual capture:** capture the payment immediately, or pre-authorize it and confirm it later (Odoo's **Capture Amount Manually**).
 - **CMI status and actions on the sales orders:** a **CMI Status** column shows each order's CMI payment (Authorized (to confirm), Captured, Partially refunded, Refunded, Voided…), with the MAD amount of an order in another currency and what was refunded. With the Complete Kit, a **CMI Actions** column shows the buttons **Check CMI** (always), **Confirm** and **Void** for a pre-authorized payment, and **Refund** for a captured one (a window to enter the amount: all of it or a part). The same status and buttons are in the order's **CMI Payment** section (**Other Info** tab) and on the payment transaction. Odoo's own **Capture**, **Void** and **Refund** buttons do the same, with the same checks.
